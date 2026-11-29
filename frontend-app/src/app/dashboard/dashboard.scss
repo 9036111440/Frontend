@@ -1826,7 +1826,7 @@
 }
 
 
-/* Echoverse Nova MESSAGE */
+/* ECHOVERSE NOVA MESSAGE */
 
 .ai-content {
   padding:
@@ -2445,7 +2445,7 @@
 
 
 /* =========================================================
-   Echoverse Nova MESSAGE ACTIONS
+   ECHOVERSE NOVA MESSAGE ACTIONS
    ========================================================= */
 
 .ai-message-actions {
@@ -2474,7 +2474,7 @@
 
 /*
  * Show actions when hovering over the
- * Echoverse Nova message area.
+ * ECHOVERSE NOVA message area.
  */
 
 .message-content:hover
@@ -7220,4 +7220,34 @@
 .language-workspace-card .workspace-card-link,
 .language-theme .workspace-card-link {
   color: #8061b0;
+}
+
+
+/* =========================================================
+   ECHOVERSE NOVA IMAGE STUDIO WORKSPACE
+   ========================================================= */
+.chat-container.image-studio-theme {
+  --workspace-accent: #8469c4;
+  --workspace-accent-soft: #f5f0ff;
+  --workspace-accent-border: #e6dcf5;
+}
+
+.image-studio-sidebar-link:hover {
+  background: rgba(150, 122, 202, 0.18);
+  border-color: rgba(194, 169, 231, 0.4);
+}
+
+.image-studio-workspace-card:hover {
+  border-color: #d9c9ee;
+}
+
+.image-studio-workspace-card .workspace-card-icon {
+  background: #f0e9ff;
+  color: #8469c4;
+  font-size: 22px;
+}
+
+.image-studio-workspace-card .workspace-card-link,
+.image-studio-theme .workspace-card-link {
+  color: #8063bb;
 }

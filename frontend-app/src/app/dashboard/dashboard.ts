@@ -32,6 +32,7 @@ import type { WellnessPlan, WellnessRequest } from '../services/wellness.service
 import { CareerWorkspace } from '../career-workspace/career-workspace';
 import { MusicAcademyComponent } from '../music-academy-component/music-academy-component';
 import { LanguageAcademyComponent } from '../language-academy-component/language-academy-component';
+import { ImageStudioComponent } from '../image-studio-component/image-studio-component';
 
 import {
   NzButtonModule
@@ -186,7 +187,7 @@ interface StudyTodo {
   createdAt: string;
 }
 
-type WorkspaceMode = 'home' | 'chat' | 'study' | 'music' | 'wellness' | 'career' | 'language';
+type WorkspaceMode = 'home' | 'chat' | 'study' | 'music' | 'wellness' | 'career' | 'language' | 'image-studio';
 type StudyTool = 'todo' | 'pomodoro' | 'mock-test' | 'explain' | 'code-editor';
 type StudyPdfAction = 'mock-test' | 'explain';
 type WellnessActivity = 'meditation' | 'workout';
@@ -219,7 +220,8 @@ type WellnessDuration = 15 | 30 | 45;
 
     CareerWorkspace,
     MusicAcademyComponent,
-    LanguageAcademyComponent
+    LanguageAcademyComponent,
+    ImageStudioComponent
 
   ],
 
@@ -730,14 +732,14 @@ this.groupChatService.onGroupMessage(
 
 
     // =================================================
-    // GROUP Echoverse Nova RESPONSE
+    // GROUP ECHOVERSE NOVA RESPONSE
     // =================================================
 
 this.groupChatService.onGroupAiResponse(
   (data) => {
 
     console.log(
-      '🤖 GROUP Echoverse Nova RESPONSE RECEIVED:',
+      '🤖 GROUP ECHOVERSE NOVA RESPONSE RECEIVED:',
       data.message
     );
 
@@ -771,7 +773,7 @@ this.groupChatService.onGroupAiResponse(
 
     this.scrollMessagesToBottom();
 
-    // Speak the group Echoverse Nova response only when this user
+    // Speak the group ECHOVERSE NOVA response only when this user
     // initiated the voice question.
     if (this.speakNextVoiceReply) {
 
@@ -779,7 +781,7 @@ this.groupChatService.onGroupAiResponse(
 
       if (data.message.content?.trim()) {
 
-        console.log('🔊 Speaking group Echoverse Nova reply...');
+        console.log('🔊 Speaking group ECHOVERSE NOVA reply...');
 
         this.playAssistantAudio(
           data.message.content
@@ -1137,7 +1139,7 @@ private transcribeAndSendVoiceAudio(
         // Use the same message field as typed chat.
         this.message = transcript;
 
-        // Speak the Echoverse Nova reply to this voice request.
+        // Speak the ECHOVERSE NOVA reply to this voice request.
         this.speakNextVoiceReply = true;
 
         this.cdr.markForCheck();
@@ -2376,9 +2378,21 @@ console.log('Average marks:', average);`;
   // ===================================================
 
   formatMessageContent(content: string): string {
-    if (!content) {
+    if (typeof content !== 'string' || !content.trim()) {
       return '';
     }
+
+    // Groq responses can contain real line breaks or escaped "\\n" text.
+    // Normalize both before processing Markdown.
+    const normalized = content
+      .replace(/\r\n?/g, '\n')
+      .replace(/\\+r\\+n/gi, '\n')
+      .replace(/\\+n/gi, '\n')
+      .replace(/\\+r/gi, '\n')
+      .replace(/\\+t/gi, '  ')
+      .replace(/(^|[ \t])\/n(?=[ \t]|$)/g, '$1\n')
+      .replace(/\u200B/g, '')
+      .replace(/\u00A0/g, ' ');
 
     const cleanInline = (value: string): string => value
       .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
@@ -2389,52 +2403,92 @@ console.log('Average marks:', average);`;
       .replace(/\*(.*?)\*/g, '$1')
       .replace(/_(.*?)_/g, '$1')
       .replace(/~~(.*?)~~/g, '$1')
-      .replace(/[#*`]/g, '')
+      .replace(/(^|\s)#{1,6}\s*/g, '$1')
+      // Turn single Markdown table separators into readable separators.
+      // Keep logical OR (||) intact in inline examples.
+      .replace(/(?<!\|)\|(?!\|)/g, ' — ')
+      .replace(/[ \t]{2,}/g, ' ')
       .trim();
 
-    const lines = content.replace(/\r/g, '').split('\n');
+    const lines = normalized.split('\n');
     const output: string[] = [];
     let insideCodeBlock = false;
 
-    for (const line of lines) {
-      if (/^\s*```/.test(line)) {
+    const parseTableCells = (line: string): string[] => {
+      let row = line.trim();
+      if (row.startsWith('|')) row = row.slice(1);
+      if (row.endsWith('|')) row = row.slice(0, -1);
+
+      return row
+        .split('|')
+        .map(cell => cleanInline(cell.replace(/\\\|/g, '|')));
+    };
+
+    const isTableSeparator = (line: string): boolean =>
+      /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (/^\s*```/.test(trimmed)) {
         insideCodeBlock = !insideCodeBlock;
+        if (!insideCodeBlock) output.push('');
         continue;
       }
 
+      // Preserve the contents of fenced code blocks.
       if (insideCodeBlock) {
         output.push(line);
         continue;
       }
 
-      const trimmed = line.trim();
-
-      // Remove Markdown table separator rows.
-      if (/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(trimmed)) {
+      if (!trimmed) {
+        output.push('');
         continue;
       }
 
-      // Convert Markdown table rows into readable text.
-      if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
-        const cells = trimmed.slice(1, -1)
-          .split('|')
-          .map(cell => cleanInline(cell))
-          .filter(Boolean);
+      // Convert Markdown tables to labelled, readable rows.
+      if (i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+        const headers = parseTableCells(line);
+        i += 1; // Skip the Markdown table separator row.
 
-        if (cells.length) {
-          output.push(cells.join('  —  '));
+        while (i + 1 < lines.length) {
+          const nextLine = lines[i + 1].trim();
+          if (!nextLine || !nextLine.includes('|')) break;
+
+          const values = parseTableCells(nextLine);
+          const labelledValues = headers
+            .map((header, index) => {
+              const value = values[index] || '';
+              if (!value) return '';
+              return header ? `${header}: ${value}` : value;
+            })
+            .filter(Boolean);
+
+          if (labelledValues.length) {
+            output.push(labelledValues.join('  •  '));
+          }
+          i += 1;
         }
+
         continue;
       }
 
-      const listLine = line
-        .replace(/^\s*[-*+]\s+/, '• ')
-        .replace(/^\s*\d+[.)]\s+/, match => `${match.trim()} `)
-        .replace(/^\s{0,3}#{1,6}\s+/, '')
-        .replace(/^\s*>\s?/, '')
-        .replace(/^\s*[-*_]{3,}\s*$/, '');
+      // Remove standalone Markdown horizontal rules.
+      if (/^\s*[-*_]{3,}\s*$/.test(trimmed)) {
+        output.push('');
+        continue;
+      }
 
-      output.push(cleanInline(listLine));
+      // Remove heading and blockquote markers, and keep list structure.
+      const readableLine = line
+        .replace(/^\s{0,3}#{1,6}\s*/, '')
+        .replace(/^\s*>\s?/, '')
+        .replace(/^\s*[-*+]\s+/, '• ')
+        .replace(/^\s*(\d+)[.)]\s+/, '$1. ');
+
+      output.push(cleanInline(readableLine));
     }
 
     return output
@@ -3326,7 +3380,7 @@ getCurrentConversationTitle(): string {
     ) {
 
       console.warn(
-        'Only the latest Echoverse Nova response can be regenerated'
+        'Only the latest ECHOVERSE NOVA response can be regenerated'
       );
 
       return;
@@ -3900,7 +3954,7 @@ sendMessage(): void {
 
         this.scrollMessagesToBottom();
 
-        // Speak the Echoverse Nova response only for a voice-originated
+        // Speak the ECHOVERSE NOVA response only for a voice-originated
         // question. Typed chat remains text-only.
         if (this.speakNextVoiceReply) {
 
@@ -3908,7 +3962,7 @@ sendMessage(): void {
 
           if (assistantText.trim()) {
 
-            console.log('🔊 Generating spoken Echoverse Nova reply...');
+            console.log('🔊 Generating spoken ECHOVERSE NOVA reply...');
 
             this.playAssistantAudio(assistantText);
 
