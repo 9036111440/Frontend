@@ -153,7 +153,7 @@ export class CareerWorkspace implements OnDestroy {
     return Math.round((this.completedPythonLessons.length / this.pythonLessons.length) * 100);
   }
 
-  // ---------------- AI mock interview ----------------
+  // ---------------- Echoverse Nova mock interview ----------------
   mockCompany = 'General practice';
   mockRole = 'Software Developer';
   mockJobDescription = '';
@@ -468,7 +468,7 @@ export class CareerWorkspace implements OnDestroy {
     pdf.text(`Final assessment: ${this.pythonScore}/${this.pythonQuiz.length} (${this.pythonScore * 10}%)`, width / 2, 148, { align: 'center' });
     pdf.text(`Completed on ${new Date().toLocaleDateString('en-IN')}`, width / 2, 160, { align: 'center' });
     pdf.setFontSize(9);
-    pdf.text('Issued by Career Learning Academy · AI Chat learning workspace', width / 2, 184, { align: 'center' });
+    pdf.text('Issued by Career Learning Academy · Echoverse Nova Chat learning workspace', width / 2, 184, { align: 'center' });
     pdf.save('python-foundations-certificate.pdf');
   }
 

@@ -246,7 +246,7 @@ export class MusicAcademyComponent implements OnDestroy {
         if (requestId !== this.lessonRequestSequence) return;
 
         if (!lesson || typeof lesson.title !== 'string' || !Array.isArray(lesson.steps) || lesson.steps.length === 0) {
-          this.lessonError = 'The AI returned an incomplete lesson. Please try again.';
+          this.lessonError = 'The Echoverse Nova returned an incomplete lesson. Please try again.';
           this.refreshView();
           return;
         }
@@ -258,7 +258,7 @@ export class MusicAcademyComponent implements OnDestroy {
       error: error => {
         if (requestId !== this.lessonRequestSequence) return;
         console.error('Music lesson request failed:', error);
-        this.lessonError = error?.error?.message || 'The AI music tutor is unavailable right now. Please check the backend and try again.';
+        this.lessonError = error?.error?.message || 'The Echoverse Nova music tutor is unavailable right now. Please check the backend and try again.';
         this.refreshView();
       }
     });
@@ -422,7 +422,7 @@ export class MusicAcademyComponent implements OnDestroy {
         this.isGettingFeedback = false;
       },
       error: error => {
-        this.singingError = error?.error?.message || 'Could not get AI feedback. Your local pitch tracking is still available.';
+        this.singingError = error?.error?.message || 'Could not get Echoverse Nova feedback. Your local pitch tracking is still available.';
         this.isGettingFeedback = false;
       }
     });

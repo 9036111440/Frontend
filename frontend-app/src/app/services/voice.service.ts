@@ -93,7 +93,7 @@ export class VoiceService {
 
 
   // ===================================================
-  // GENERATE SPOKEN AI RESPONSE
+  // GENERATE SPOKEN Echoverse Nova RESPONSE
   // ===================================================
 
   generateSpeech(

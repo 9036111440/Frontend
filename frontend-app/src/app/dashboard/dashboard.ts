@@ -730,14 +730,14 @@ this.groupChatService.onGroupMessage(
 
 
     // =================================================
-    // GROUP AI RESPONSE
+    // GROUP Echoverse Nova RESPONSE
     // =================================================
 
 this.groupChatService.onGroupAiResponse(
   (data) => {
 
     console.log(
-      '🤖 GROUP AI RESPONSE RECEIVED:',
+      '🤖 GROUP Echoverse Nova RESPONSE RECEIVED:',
       data.message
     );
 
@@ -771,7 +771,7 @@ this.groupChatService.onGroupAiResponse(
 
     this.scrollMessagesToBottom();
 
-    // Speak the group AI response only when this user
+    // Speak the group Echoverse Nova response only when this user
     // initiated the voice question.
     if (this.speakNextVoiceReply) {
 
@@ -779,7 +779,7 @@ this.groupChatService.onGroupAiResponse(
 
       if (data.message.content?.trim()) {
 
-        console.log('🔊 Speaking group AI reply...');
+        console.log('🔊 Speaking group Echoverse Nova reply...');
 
         this.playAssistantAudio(
           data.message.content
@@ -1137,7 +1137,7 @@ private transcribeAndSendVoiceAudio(
         // Use the same message field as typed chat.
         this.message = transcript;
 
-        // Speak the AI reply to this voice request.
+        // Speak the Echoverse Nova reply to this voice request.
         this.speakNextVoiceReply = true;
 
         this.cdr.markForCheck();
@@ -3326,7 +3326,7 @@ getCurrentConversationTitle(): string {
     ) {
 
       console.warn(
-        'Only the latest AI response can be regenerated'
+        'Only the latest Echoverse Nova response can be regenerated'
       );
 
       return;
@@ -3900,7 +3900,7 @@ sendMessage(): void {
 
         this.scrollMessagesToBottom();
 
-        // Speak the AI response only for a voice-originated
+        // Speak the Echoverse Nova response only for a voice-originated
         // question. Typed chat remains text-only.
         if (this.speakNextVoiceReply) {
 
@@ -3908,7 +3908,7 @@ sendMessage(): void {
 
           if (assistantText.trim()) {
 
-            console.log('🔊 Generating spoken AI reply...');
+            console.log('🔊 Generating spoken Echoverse Nova reply...');
 
             this.playAssistantAudio(assistantText);
 
