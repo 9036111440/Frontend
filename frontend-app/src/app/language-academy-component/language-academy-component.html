@@ -1,0 +1,246 @@
+<section class="language-academy">
+  <header class="academy-topbar">
+    <button type="button" class="academy-back" (click)="goBack()">
+      <span aria-hidden="true">←</span>
+      {{ view === 'catalog' ? 'Workspaces' : view === 'course' ? 'All languages' : 'Back to course' }}
+    </button>
+    <div class="academy-brand">
+      <span class="academy-brand-icon">あ</span>
+      <span>LANGUAGE ACADEMY</span>
+    </div>
+    <span class="academy-ai-pill"><i></i> AI mentor</span>
+  </header>
+
+  @if (view === 'catalog') {
+    <div class="language-hero">
+      <div class="language-hero-copy">
+        <span class="language-eyebrow">A LITTLE PRACTICE. A BIGGER WORLD.</span>
+        <h1>Say hello to a<br><span>new language.</span></h1>
+        <p>Learn useful phrases, speak with your AI mentor and build confidence one small lesson at a time.</p>
+        <div class="hero-feature-row">
+          <span>✦ Beginner friendly</span>
+          <span>◉ Voice practice</span>
+          <span>♧ Course certificate</span>
+        </div>
+      </div>
+      <div class="language-mascot-stage" aria-label="Anime-inspired language mentor illustration">
+        <div class="mascot-sparkle sparkle-a">✦</div>
+        <div class="mascot-sparkle sparkle-b">✧</div>
+        <div class="mascot-speech">Let's learn<br>together!</div>
+        <div class="mascot-halo"></div>
+        <div class="mascot-character">
+          <div class="mascot-hair"></div>
+          <div class="mascot-face"><span class="mascot-eye eye-left"></span><span class="mascot-eye eye-right"></span><span class="mascot-smile"></span></div>
+          <div class="mascot-body"><span>あ</span></div>
+        </div>
+        <div class="mascot-book">📖</div>
+      </div>
+    </div>
+
+    <div class="academy-section-heading">
+      <div>
+        <span class="section-kicker">CHOOSE YOUR FIRST ADVENTURE</span>
+        <h2>Which language would you like to learn?</h2>
+      </div>
+      <span class="course-count">3 beginner courses</span>
+    </div>
+
+    <div class="language-course-grid">
+      @for (item of courses; track item.id) {
+        <article class="language-course-card" [class.saffron]="item.accent === 'saffron'" [class.blue]="item.accent === 'blue'" [class.pink]="item.accent === 'pink'">
+          <div class="course-card-top">
+            <span class="course-flag">{{ item.flag }}</span>
+            <span class="course-level">BEGINNER · A1 START</span>
+          </div>
+          <div class="course-native">{{ item.nativeName }}</div>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="course-card-bottom">
+            <div class="mini-progress-copy">
+              <span>{{ completedLessons[item.id].length }} / {{ item.lessons.length }} lessons</span>
+              <strong>{{ passedTests[item.id] ? 'Test passed' : (completedLessons[item.id].length === item.lessons.length ? 'Ready for test' : 'In your own time') }}</strong>
+            </div>
+            <div class="mini-progress-track"><span [style.width.%]="(completedLessons[item.id].length / item.lessons.length) * 100"></span></div>
+            <button type="button" class="course-open-button" (click)="openCourse(item.id)">
+              {{ completedLessons[item.id].length ? 'Continue learning' : 'Start learning' }} <span>→</span>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="academy-footnote">Your progress is saved in this browser for your signed-in account. The completion certificate is an in-app course record, not an accredited language qualification.</div>
+  }
+
+  @else if (view === 'course' && course) {
+    <div class="course-dashboard-head" [class.saffron]="course.accent === 'saffron'" [class.blue]="course.accent === 'blue'" [class.pink]="course.accent === 'pink'">
+      <div class="course-dashboard-title">
+        <span class="course-flag large">{{ course.flag }}</span>
+        <div>
+          <span class="section-kicker">YOUR LEARNING PATH</span>
+          <h1>{{ course.name }} <span>{{ course.nativeName }}</span></h1>
+          <p>{{ course.description }}</p>
+        </div>
+      </div>
+      <div class="course-progress-card">
+        <div class="progress-ring" [style.--progress]="courseProgress + '%'">
+          <div><strong>{{ courseProgress }}%</strong><small>DONE</small></div>
+        </div>
+        <div><strong>{{ completedCount }} of {{ course.lessons.length }}</strong><span>lessons completed</span></div>
+      </div>
+    </div>
+
+    <div class="course-action-row">
+      <button type="button" class="mentor-action-card" (click)="openMentor()">
+        <span class="action-art">🎧</span>
+        <span><strong>Talk with your AI mentor</strong><small>Speak or type. Practise a real conversation.</small></span>
+        <b>→</b>
+      </button>
+      <button type="button" class="test-action-card" [disabled]="!canTakeTest" (click)="startTest()">
+        <span class="action-art">🏅</span>
+        <span><strong>Final knowledge test</strong><small>{{ canTakeTest ? 'You unlocked the 10-question test.' : 'Complete all four lessons to unlock.' }}</small></span>
+        <b>{{ canTakeTest ? 'Start →' : 'Locked' }}</b>
+      </button>
+    </div>
+
+    <div class="academy-section-heading compact-heading">
+      <div><span class="section-kicker">YOUR FOUR-STEP JOURNEY</span><h2>Course lessons</h2></div>
+      @if (passedTests[course.id]) {
+        <div class="passed-course-actions">
+          <span class="passed-chip">✓ Final test passed · best {{ bestScores[course.id] }}%</span>
+          <button type="button" class="course-certificate-link" (click)="downloadCertificate()">Download certificate ↓</button>
+        </div>
+        @if (certificateError) { <p class="mentor-inline-error">{{ certificateError }}</p> }
+      }
+    </div>
+
+    <div class="lesson-list">
+      @for (lesson of course.lessons; track lesson.id; let i = $index) {
+        <button type="button" class="lesson-list-item" [class.is-complete]="isLessonComplete(lesson.id)" [disabled]="!isLessonUnlocked(i)" (click)="openLesson(i)">
+          <span class="lesson-number">@if (isLessonComplete(lesson.id)) { ✓ } @else { 0{{ i + 1 }} }</span>
+          <span class="lesson-list-copy"><strong>{{ lesson.title }}</strong><small>{{ lesson.subtitle }}</small></span>
+          <span class="lesson-state">{{ isLessonComplete(lesson.id) ? 'Completed' : isLessonUnlocked(i) ? 'Start lesson →' : '🔒 Locked' }}</span>
+        </button>
+      }
+    </div>
+  }
+
+  @else if (view === 'lesson' && course && activeLesson) {
+    <div class="lesson-view-head">
+      <div>
+        <span class="section-kicker">{{ course.name.toUpperCase() }} · LESSON {{ activeLessonIndex + 1 }} OF {{ course.lessons.length }}</span>
+        <h1>{{ activeLesson.title }}</h1>
+        <p>{{ activeLesson.goal }}</p>
+      </div>
+      <span class="lesson-hero-emoji">🌸</span>
+    </div>
+
+    <div class="lesson-content-panel">
+      <div class="lesson-panel-heading"><div><span class="section-kicker">LISTEN · READ · REPEAT</span><h2>Today's useful phrases</h2></div><span class="listen-tip">Tap the speaker to hear each phrase</span></div>
+      <div class="vocabulary-grid">
+        @for (item of activeLesson.vocabulary; track item.phrase) {
+          <article class="vocabulary-card">
+            <div class="vocabulary-native">{{ item.phrase }}</div>
+            <div class="vocabulary-roman">{{ item.roman }}</div>
+            <div class="vocabulary-meaning">{{ item.meaning }}</div>
+            <button type="button" class="speak-phrase-button" (click)="speak(item.phrase)" [attr.aria-label]="'Hear ' + item.phrase">▶ Hear phrase</button>
+          </article>
+        }
+      </div>
+
+      <div class="grammar-note-card"><span class="grammar-note-icon">✎</span><div><strong>Little language tip</strong><p>{{ activeLesson.grammarNote }}</p></div></div>
+      <div class="sample-conversation-card">
+        <div><span class="section-kicker">TRY SAYING THIS</span><h3>{{ activeLesson.sample }}</h3><p>{{ activeLesson.sampleRoman }}</p><small>{{ activeLesson.sampleMeaning }}</small></div>
+        <button type="button" class="sample-play-button" (click)="speak(activeLesson.sample)">▶ Listen</button>
+      </div>
+      @if (voiceError) { <p class="mentor-inline-error">{{ voiceError }}</p> }
+      <div class="lesson-footer-actions">
+        <button type="button" class="secondary-academy-button" (click)="openMentor()">Ask my AI mentor</button>
+        <button type="button" class="primary-academy-button" (click)="markLessonComplete()">{{ isLessonComplete(activeLesson.id) ? 'Back to course' : 'Mark lesson complete' }} <span>✓</span></button>
+      </div>
+    </div>
+  }
+
+  @else if (view === 'mentor' && course) {
+    <div class="mentor-room-head">
+      <div class="mentor-avatar">🌸</div>
+      <div><span class="section-kicker">YOUR PERSONAL LANGUAGE COACH</span><h1>Conversation room</h1><p>Practise {{ course.name }} at a beginner pace. Mistakes are welcome here.</p></div>
+      <span class="mentor-online"><i></i> Ready to practise</span>
+    </div>
+
+    <div class="mentor-chat-panel">
+      <div class="mentor-chat-messages">
+        @for (item of mentorMessages; track $index) {
+          <div class="mentor-message-row" [class.from-learner]="item.role === 'user'">
+            @if (item.role === 'assistant') { <span class="chat-mascot">🌸</span> }
+            <div class="mentor-message-bubble"><span class="message-role">{{ item.role === 'assistant' ? 'AI MENTOR' : 'YOU' }}</span><p>{{ item.content }}</p>@if (item.role === 'assistant') { <button type="button" class="message-speak-button" (click)="speak(item.content)">▶ Listen to reply</button> }</div>
+            @if (item.role === 'user') { <span class="learner-avatar">YOU</span> }
+          </div>
+        }
+        @if (mentorLoading) { <div class="mentor-thinking"><span class="thinking-dots"><i></i><i></i><i></i></span> Your mentor is thinking…</div> }
+      </div>
+
+      <div class="mentor-quick-prompts">
+        <button type="button" (click)="mentorInput = 'Teach me three useful phrases for meeting someone.'">Useful phrases</button>
+        <button type="button" (click)="mentorInput = 'Please have a simple beginner conversation with me.'">Start a conversation</button>
+        <button type="button" (click)="mentorInput = 'Correct my sentence gently and explain the mistake.'">Correct my sentence</button>
+      </div>
+
+      @if (voiceError) { <p class="mentor-inline-error">{{ voiceError }}</p> }
+      @if (mentorError) { <p class="mentor-inline-error">{{ mentorError }}</p> }
+      <div class="mentor-composer">
+        <button type="button" class="mentor-mic-button" [class.is-listening]="isListening" [disabled]="mentorLoading" (click)="startListening()" [title]="isListening ? 'Stop listening' : 'Speak to your mentor'">{{ isListening ? '■' : '🎙' }}</button>
+        <input [(ngModel)]="mentorInput" [disabled]="mentorLoading" (keyup.enter)="sendMentorMessage()" [placeholder]="'Type in ' + course.name + ' or English…'" />
+        <button type="button" class="mentor-send-button" [disabled]="mentorLoading || !mentorInput.trim()" (click)="sendMentorMessage()">Send <span>→</span></button>
+      </div>
+      <div class="mentor-privacy-note">Voice input uses your browser's speech recognition. The recognised text is sent to your AI mentor; raw microphone audio is not uploaded by this feature. Typed practice is always available.</div>
+    </div>
+  }
+
+  @else if (view === 'test' && course) {
+    <div class="test-view-head"><span class="test-illustration">📝</span><div><span class="section-kicker">FINAL CHECKPOINT</span><h1>{{ course.name }} knowledge test</h1><p>10 questions · 70% to pass · Take your time.</p></div></div>
+    <div class="test-progress"><span [style.width.%]="(answeredCount / quizQuestions.length) * 100"></span></div>
+    <div class="quiz-question-list">
+      @for (question of quizQuestions; track $index) {
+        <article class="quiz-question-card">
+          <div class="quiz-question-number">QUESTION {{ $index + 1 }} <span>{{ quizAnswers[$index] ? 'Answered' : 'Choose one answer' }}</span></div>
+          <h3>{{ question.prompt }}</h3>
+          <div class="quiz-options">
+            @for (option of question.options; track option) {
+              <button type="button" [class.selected]="quizAnswers[$index] === option" (click)="chooseAnswer($index, option)"><span class="option-dot"></span>{{ option }}</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <div class="test-submit-row"><span>{{ answeredCount }} / {{ quizQuestions.length }} answered</span><button type="button" class="primary-academy-button" [disabled]="!allQuestionsAnswered" (click)="submitTest()">Submit final test <span>→</span></button></div>
+  }
+
+  @else if (view === 'result' && course) {
+    <div class="result-panel" [class.did-pass]="quizScore >= 70">
+      <div class="result-mascot">{{ quizScore >= 70 ? '🎉' : '🌱' }}</div>
+      <span class="section-kicker">{{ quizScore >= 70 ? 'YOU DID IT!' : 'KEEP GROWING' }}</span>
+      <h1>{{ quizScore >= 70 ? 'Course milestone unlocked!' : 'A little more practice will help.' }}</h1>
+      <p>{{ quizScore >= 70 ? 'You passed the beginner assessment. Your course-completion certificate is ready.' : 'You need 70% to pass. Review the explanations below and try again when you feel ready.' }}</p>
+      <div class="result-score"><strong>{{ quizScore }}%</strong><span>FINAL SCORE</span></div>
+      @if (quizScore >= 70) {
+        <button type="button" class="primary-academy-button certificate-download-button" (click)="downloadCertificate()">↓ Download certificate PDF</button>
+      } @else {
+        <button type="button" class="primary-academy-button" (click)="startTest()">Try the test again</button>
+      }
+      @if (certificateError) { <p class="mentor-inline-error">{{ certificateError }}</p> }
+      <button type="button" class="secondary-academy-button" (click)="backToCourse()">Back to course overview</button>
+    </div>
+    <div class="answer-review-list">
+      <h2>Answer review</h2>
+      @for (question of quizQuestions; track $index) {
+        <article class="answer-review-item" [class.answer-correct]="quizAnswers[$index] === question.answer" [class.answer-wrong]="quizAnswers[$index] !== question.answer">
+          <strong>{{ $index + 1 }}. {{ question.prompt }}</strong>
+          <span>Your answer: {{ quizAnswers[$index] }}</span>
+          <span>Correct answer: {{ question.answer }}</span>
+          <small>{{ question.explanation }}</small>
+        </article>
+      }
+    </div>
+  }
+</section>
