@@ -1,4 +1,4 @@
-<div class="chat-container" [class.sidebar-open]="isSidebarOpen" [class.study-theme]="workspaceMode === 'study'" [class.music-theme]="workspaceMode === 'music'" [class.career-theme]="workspaceMode === 'career'">
+<div class="chat-container" [class.sidebar-open]="isSidebarOpen" [class.study-theme]="workspaceMode === 'study'" [class.music-theme]="workspaceMode === 'music'" [class.career-theme]="workspaceMode === 'career'" [class.language-theme]="workspaceMode === 'language'">
 
   <!-- =====================================================
        SIDEBAR
@@ -72,6 +72,9 @@
         </button>
         <button type="button" class="sidebar-workspace-link career-sidebar-link" (click)="selectWorkspace('career')">
           <span aria-hidden="true">✦</span> Career
+        </button>
+        <button type="button" class="sidebar-workspace-link language-sidebar-link" (click)="selectWorkspace('language')">
+          <span aria-hidden="true">あ</span> Language
         </button>
         <button type="button" class="sidebar-workspace-link wellness-sidebar-link" (click)="selectWorkspace('wellness')">
           <span aria-hidden="true">🌿</span> Mind &amp; Body
@@ -568,6 +571,9 @@
   @else if (workspaceMode === 'wellness') {
     🌿 Mind &amp; Body Studio
   }
+  @else if (workspaceMode === 'language') {
+    あ Language Academy
+  }
   @else if (workspaceMode === 'home') {
     Choose a workspace
   }
@@ -770,6 +776,15 @@
                   <strong>Career</strong>
                   <small>Build your resume, prepare for MNC interviews, learn Python and practise with an AI interviewer.</small>
                   <span class="workspace-card-link">Grow my career <span nz-icon nzType="arrow-right"></span></span>
+                </span>
+              </button>
+
+              <button type="button" class="workspace-card language-workspace-card" (click)="selectWorkspace('language')">
+                <span class="workspace-card-icon"><span aria-hidden="true">あ</span></span>
+                <span class="workspace-card-copy">
+                  <strong>Language</strong>
+                  <small>Learn Hindi, French and Japanese with an AI speaking mentor, lessons and a final course certificate.</small>
+                  <span class="workspace-card-link">Start language learning <span nz-icon nzType="arrow-right"></span></span>
                 </span>
               </button>
 
@@ -1303,6 +1318,10 @@
             <app-music-academy (backToWorkspaces)="selectWorkspace('home')"></app-music-academy>
           }
 
+          @else if (workspaceMode === 'language') {
+            <app-language-academy (backToWorkspaces)="selectWorkspace('home')"></app-language-academy>
+          }
+
           @else {
 
             <div class="workspace-hero-icon"><span nz-icon nzType="message"></span></div>
@@ -1734,7 +1753,7 @@
 
       <!-- COMPOSER -->
 
-      <div class="composer-wrapper" [hidden]="workspaceMode === 'music'">
+      <div class="composer-wrapper" [hidden]="workspaceMode === 'music' || workspaceMode === 'language'">
 
         <div class="composer">
 

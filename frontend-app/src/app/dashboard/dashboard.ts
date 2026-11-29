@@ -31,6 +31,7 @@ import { WellnessService } from '../services/wellness.service';
 import type { WellnessPlan, WellnessRequest } from '../services/wellness.service';
 import { CareerWorkspace } from '../career-workspace/career-workspace';
 import { MusicAcademyComponent } from '../music-academy-component/music-academy-component';
+import { LanguageAcademyComponent } from '../language-academy-component/language-academy-component';
 
 import {
   NzButtonModule
@@ -185,7 +186,7 @@ interface StudyTodo {
   createdAt: string;
 }
 
-type WorkspaceMode = 'home' | 'chat' | 'study' | 'music' | 'wellness' | 'career';
+type WorkspaceMode = 'home' | 'chat' | 'study' | 'music' | 'wellness' | 'career' | 'language';
 type StudyTool = 'todo' | 'pomodoro' | 'mock-test' | 'explain' | 'code-editor';
 type StudyPdfAction = 'mock-test' | 'explain';
 type WellnessActivity = 'meditation' | 'workout';
@@ -217,7 +218,8 @@ type WellnessDuration = 15 | 30 | 45;
     NzIconModule,
 
     CareerWorkspace,
-    MusicAcademyComponent
+    MusicAcademyComponent,
+    LanguageAcademyComponent
 
   ],
 

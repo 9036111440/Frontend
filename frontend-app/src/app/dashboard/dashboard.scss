@@ -7191,3 +7191,33 @@
 .wellness-workspace-card:hover {
   border-color: #afd9bf !important;
 }
+
+
+/* =========================================================
+   LANGUAGE ACADEMY WORKSPACE THEME
+   ========================================================= */
+.chat-container.language-theme {
+  --workspace-accent: #8467b6;
+  --workspace-accent-soft: #f5f0fc;
+  --workspace-accent-border: #e6dcf3;
+}
+
+.language-sidebar-link:hover {
+  background: rgba(159, 126, 205, 0.16);
+  border-color: rgba(193, 166, 226, 0.38);
+}
+
+.language-workspace-card:hover {
+  border-color: #d8c8ec;
+}
+
+.language-workspace-card .workspace-card-icon {
+  background: #f2eafd;
+  color: #8061b0;
+  font-weight: 800;
+}
+
+.language-workspace-card .workspace-card-link,
+.language-theme .workspace-card-link {
+  color: #8061b0;
+}
