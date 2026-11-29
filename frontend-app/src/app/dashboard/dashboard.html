@@ -1,4 +1,4 @@
-<div class="chat-container" [class.sidebar-open]="isSidebarOpen" [class.study-theme]="workspaceMode === 'study'" [class.music-theme]="workspaceMode === 'music'" [class.career-theme]="workspaceMode === 'career'" [class.language-theme]="workspaceMode === 'language'">
+<div class="chat-container" [class.sidebar-open]="isSidebarOpen" [class.study-theme]="workspaceMode === 'study'" [class.music-theme]="workspaceMode === 'music'" [class.career-theme]="workspaceMode === 'career'" [class.language-theme]="workspaceMode === 'language'" [class.image-studio-theme]="workspaceMode === 'image-studio'">
 
   <!-- =====================================================
        SIDEBAR
@@ -26,7 +26,7 @@
         </div>
 
         <div class="brand-name">
-          Echoverse Nova Chat
+          ECHOVERSE NOVA Chat
         </div>
 
       </div>
@@ -69,6 +69,9 @@
         </button>
         <button type="button" class="sidebar-workspace-link music-sidebar-link" (click)="selectWorkspace('music')">
           <span nz-icon nzType="customer-service"></span> Music
+        </button>
+        <button type="button" class="sidebar-workspace-link image-studio-sidebar-link" (click)="selectWorkspace('image-studio')">
+          <span aria-hidden="true">🎨</span> Image Studio
         </button>
         <button type="button" class="sidebar-workspace-link career-sidebar-link" (click)="selectWorkspace('career')">
           <span aria-hidden="true">✦</span> Career
@@ -536,7 +539,7 @@
           <span class="status-dot"></span>
 
           <span>
-            Echoverse Nova Assistant
+            ECHOVERSE NOVA Assistant
           </span>
 
         </div>
@@ -573,6 +576,9 @@
   }
   @else if (workspaceMode === 'language') {
     あ Language Academy
+  }
+  @else if (workspaceMode === 'image-studio') {
+    🎨 ECHOVERSE NOVA Image Studio
   }
   @else if (workspaceMode === 'home') {
     Choose a workspace
@@ -737,7 +743,7 @@
           @if (workspaceMode === 'home') {
 
             <div class="workspace-hero-icon">✦</div>
-            <span class="workspace-eyebrow">YOUR PERSONAL Echoverse Nova WORKSPACE</span>
+            <span class="workspace-eyebrow">YOUR PERSONAL ECHOVERSE NOVA WORKSPACE</span>
             <h1>What would you like to do today?</h1>
             <p>Choose a space that matches what you want to focus on.</p>
 
@@ -756,8 +762,17 @@
                 <span class="workspace-card-icon"><span nz-icon nzType="customer-service"></span></span>
                 <span class="workspace-card-copy">
                   <strong>Music</strong>
-                  <small>Learn piano and keyboard, practise Sa Re Ga Ma, and get Echoverse Nova music coaching.</small>
+                  <small>Learn piano and keyboard, practise Sa Re Ga Ma, and get ECHOVERSE NOVA music coaching.</small>
                   <span class="workspace-card-link">Start learning music <span nz-icon nzType="arrow-right"></span></span>
+                </span>
+              </button>
+
+              <button type="button" class="workspace-card image-studio-workspace-card" (click)="selectWorkspace('image-studio')">
+                <span class="workspace-card-icon"><span aria-hidden="true">🎨</span></span>
+                <span class="workspace-card-copy">
+                  <strong>ECHOVERSE NOVA Image Studio</strong>
+                  <small>Turn your imagination into original images with a prompt, art style and downloadable artwork.</small>
+                  <span class="workspace-card-link">Create an image <span nz-icon nzType="arrow-right"></span></span>
                 </span>
               </button>
 
@@ -774,7 +789,7 @@
                 <span class="workspace-card-icon"><span aria-hidden="true">✦</span></span>
                 <span class="workspace-card-copy">
                   <strong>Career</strong>
-                  <small>Build your resume, prepare for MNC interviews, learn Python and practise with an Echoverse Nova interviewer.</small>
+                  <small>Build your resume, prepare for MNC interviews, learn Python and practise with an ECHOVERSE NOVA interviewer.</small>
                   <span class="workspace-card-link">Grow my career <span nz-icon nzType="arrow-right"></span></span>
                 </span>
               </button>
@@ -783,7 +798,7 @@
                 <span class="workspace-card-icon"><span aria-hidden="true">あ</span></span>
                 <span class="workspace-card-copy">
                   <strong>Language</strong>
-                  <small>Learn Hindi, French and Japanese with an Echoverse Nova speaking mentor, lessons and a final course certificate.</small>
+                  <small>Learn Hindi, French and Japanese with an ECHOVERSE NOVA speaking mentor, lessons and a final course certificate.</small>
                   <span class="workspace-card-link">Start language learning <span nz-icon nzType="arrow-right"></span></span>
                 </span>
               </button>
@@ -810,7 +825,7 @@
               <span class="workspace-mode-pill study-pill"><span nz-icon nzType="read"></span> STUDY MODE</span>
             </div>
 
-            <!-- Animated Echoverse Nova teacher scene -->
+            <!-- Animated ECHOVERSE NOVA teacher scene -->
             <div class="study-teacher-stage">
               <div class="study-class-board">
                 <span class="teacher-board-label">TODAY'S CLASS</span>
@@ -825,7 +840,7 @@
                 <div class="teacher-board-stars" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
               </div>
 
-              <div class="study-teacher-character" aria-label="Animated Echoverse Nova teacher">
+              <div class="study-teacher-character" aria-label="Animated ECHOVERSE NOVA teacher">
                 <div class="teacher-speech-bubble">
                   <span>{{ currentStudyTeacherTip }}</span>
                 </div>
@@ -833,7 +848,7 @@
                   <span class="teacher-person-emoji">👩‍🏫</span>
                   <span class="teacher-waving-hand" aria-hidden="true">✋</span>
                 </div>
-                <span class="teacher-caption">YOUR Echoverse Nova TEACHER</span>
+                <span class="teacher-caption">YOUR ECHOVERSE NOVA TEACHER</span>
               </div>
             </div>
 
@@ -961,7 +976,7 @@
                   <div>
                     <span class="study-panel-kicker">LESSON PDF</span>
                     <h2>{{ activeStudyTool === 'mock-test' ? 'Create a mock test' : 'Explain my lesson' }}</h2>
-                    <p>{{ activeStudyTool === 'mock-test' ? 'Upload your class PDF and generate a 10-question practice test.' : 'Upload your class PDF and ask the Echoverse Nova to teach it step by step.' }}</p>
+                    <p>{{ activeStudyTool === 'mock-test' ? 'Upload your class PDF and generate a 10-question practice test.' : 'Upload your class PDF and ask the ECHOVERSE NOVA to teach it step by step.' }}</p>
                   </div>
                   <button type="button" class="study-panel-close" (click)="closeStudyTool()" aria-label="Close PDF tool"><span nz-icon nzType="close"></span></button>
                 </div>
@@ -977,7 +992,7 @@
                   <button type="button" class="study-secondary-button" (click)="closeStudyTool()">Cancel</button>
                   <button type="button" class="study-primary-button" [disabled]="!selectedFile || isLoading" (click)="runStudyPdfAction()">{{ activeStudyTool === 'mock-test' ? 'Generate mock test' : 'Explain lesson' }} <span nz-icon nzType="arrow-right"></span></button>
                 </div>
-                <small class="study-pdf-note">The Echoverse Nova will use the uploaded PDF as the source for its response.</small>
+                <small class="study-pdf-note">The ECHOVERSE NOVA will use the uploaded PDF as the source for its response.</small>
               </div>
             }
 
@@ -1068,7 +1083,7 @@
                 <div class="code-editor-footer">
                   <span><span nz-icon nzType="safety-certificate"></span> Code runs in an isolated browser sandbox.</span>
                   <button type="button" class="study-secondary-button" (click)="askAiToExplainCode()">
-                    <span nz-icon nzType="bulb"></span> Explain this code with Echoverse Nova
+                    <span nz-icon nzType="bulb"></span> Explain this code with ECHOVERSE NOVA
                   </button>
                 </div>
                 <small class="study-pdf-note">Currently supports JavaScript execution in the browser. Python and Java execution are not enabled in this version.</small>
@@ -1094,11 +1109,11 @@
 
             <section class="wellness-hero">
               <div class="wellness-hero-copy">
-                <span class="wellness-eyebrow">YOUR PERSONAL Echoverse Nova WELLNESS COMPANION</span>
+                <span class="wellness-eyebrow">YOUR PERSONAL ECHOVERSE NOVA WELLNESS COMPANION</span>
                 <h1>Mind &amp; Body Studio</h1>
                 <p>Pause the noise. Move with intention. Make a little time for yourself today.</p>
                 <div class="wellness-hero-tags">
-                  <span>✦ Guided by Echoverse Nova</span>
+                  <span>✦ Guided by ECHOVERSE NOVA</span>
                   <span>◷ 15 · 30 · 45 min</span>
                   <span>♡ Your pace, your space</span>
                 </div>
@@ -1145,7 +1160,7 @@
                   <span class="wellness-card-content">
                     <span class="wellness-card-kicker">GET YOUR ENERGY FLOWING</span>
                     <strong>Workout</strong>
-                    <small>Follow an Echoverse Nova-built bodyweight session with warm-up, movement and cooldown.</small>
+                    <small>Follow an ECHOVERSE NOVA-built bodyweight session with warm-up, movement and cooldown.</small>
                     <span class="wellness-card-bottom"><span>15 · 30 · 45 min</span><b>Start session <span>→</span></b></span>
                   </span>
                 </button>
@@ -1163,7 +1178,7 @@
                   <div>
                     <span class="wellness-panel-kicker">PERSONALISE YOUR SESSION</span>
                     <h2>{{ activeWellnessTool === 'meditation' ? 'Create your calm space' : 'Build your movement session' }}</h2>
-                    <p>{{ activeWellnessTool === 'meditation' ? 'Let your Echoverse Nova guide shape a quiet session around the way you feel.' : 'Get a time-based routine that matches your pace and energy.' }}</p>
+                    <p>{{ activeWellnessTool === 'meditation' ? 'Let your ECHOVERSE NOVA guide shape a quiet session around the way you feel.' : 'Get a time-based routine that matches your pace and energy.' }}</p>
                   </div>
                   <button type="button" class="wellness-close-button" (click)="closeWellnessTool()" aria-label="Close wellness setup">×</button>
                 </div>
@@ -1206,7 +1221,7 @@
                       </select>
                     </div>
                   </div>
-                  <p class="wellness-privacy-note">No equipment is needed. The Echoverse Nova will create a general bodyweight routine with warm-up and cooldown. Stop if you feel pain, dizziness or unusual discomfort.</p>
+                  <p class="wellness-privacy-note">No equipment is needed. The ECHOVERSE NOVA will create a general bodyweight routine with warm-up and cooldown. Stop if you feel pain, dizziness or unusual discomfort.</p>
                 }
 
                 @if (wellnessError) {
@@ -1217,10 +1232,10 @@
                   <button type="button" class="wellness-secondary-button" (click)="closeWellnessTool()">Back</button>
                   <button type="button" class="wellness-primary-button" (click)="generateWellnessPlan()" [disabled]="wellnessLoading">
                     @if (wellnessLoading) { <span class="wellness-button-spinner"></span> Creating your session... }
-                    @else { <span>✦</span> Create my Echoverse Nova session <span>→</span> }
+                    @else { <span>✦</span> Create my ECHOVERSE NOVA session <span>→</span> }
                   </button>
                 </div>
-                <small class="wellness-ai-note">Echoverse Nova-generated guidance is general information, not medical advice.</small>
+                <small class="wellness-ai-note">ECHOVERSE NOVA-generated guidance is general information, not medical advice.</small>
               </section>
             }
 
@@ -1234,7 +1249,7 @@
                   </div>
                   <button type="button" class="wellness-close-button" (click)="closeWellnessTool()" aria-label="Close session plan">×</button>
                 </div>
-                <div class="wellness-plan-meta"><span>✦ Echoverse Nova-personalised</span><span>◷ {{ wellnessDuration }} min</span><span>{{ activeWellnessTool === 'meditation' ? '🌿 Mindfulness' : '⚡ Bodyweight' }}</span></div>
+                <div class="wellness-plan-meta"><span>✦ ECHOVERSE NOVA-personalised</span><span>◷ {{ wellnessDuration }} min</span><span>{{ activeWellnessTool === 'meditation' ? '🌿 Mindfulness' : '⚡ Bodyweight' }}</span></div>
                 <div class="wellness-step-preview">
                   @for (step of wellnessPlan.steps; track $index) {
                     <div class="wellness-preview-step">
@@ -1314,6 +1329,10 @@
 
           }
 
+          @else if (workspaceMode === 'image-studio') {
+            <app-image-studio (backToWorkspaces)="selectWorkspace('home')"></app-image-studio>
+          }
+
           @else if (workspaceMode === 'music') {
             <app-music-academy (backToWorkspaces)="selectWorkspace('home')"></app-music-academy>
           }
@@ -1325,7 +1344,7 @@
           @else {
 
             <div class="workspace-hero-icon"><span nz-icon nzType="message"></span></div>
-            <span class="workspace-eyebrow">GENERAL Echoverse Nova ASSISTANT</span>
+            <span class="workspace-eyebrow">GENERAL ECHOVERSE NOVA ASSISTANT</span>
             <h1>How can I help you?</h1>
             <p>Ask a question, upload a PDF, attach an image, or explore another workspace.</p>
             <button type="button" class="workspace-back-button general-back-button" (click)="selectWorkspace('home')"><span nz-icon nzType="appstore"></span> Explore workspaces</button>
@@ -1409,7 +1428,7 @@
 
                 @else {
 
-                  Echoverse Nova Assistant
+                  ECHOVERSE NOVA Assistant
 
                 }
 
@@ -1434,7 +1453,7 @@
 
 
   <!-- =================================================
-       Echoverse Nova MESSAGE ACTIONS
+       ECHOVERSE NOVA MESSAGE ACTIONS
        Only show for assistant messages
        ================================================= -->
 
@@ -1478,7 +1497,7 @@
 
       <!-- =============================================
            REGENERATE
-           Only show for LAST Echoverse Nova response
+           Only show for LAST ECHOVERSE NOVA response
            ============================================= -->
 
       @if (
@@ -1651,7 +1670,7 @@
 
               <div class="message-author">
 
-                Echoverse Nova Assistant
+                ECHOVERSE NOVA Assistant
 
               </div>
 
@@ -1753,7 +1772,7 @@
 
       <!-- COMPOSER -->
 
-      <div class="composer-wrapper" [hidden]="workspaceMode === 'music' || workspaceMode === 'language'">
+      <div class="composer-wrapper" [hidden]="workspaceMode === 'music' || workspaceMode === 'language' || workspaceMode === 'image-studio'">
 
         <div class="composer">
 
@@ -1786,7 +1805,7 @@
           <textarea
             nz-input
             [(ngModel)]="message"
-            [placeholder]="workspaceMode === 'study' ? 'Ask your study assistant...' : workspaceMode === 'music' ? 'Ask your music assistant...' : 'Message Echoverse Nova...'"
+            [placeholder]="workspaceMode === 'study' ? 'Ask your study assistant...' : workspaceMode === 'music' ? 'Ask your music assistant...' : 'Message ECHOVERSE NOVA...'"
             rows="1"
             (keyup.enter)="sendMessage()"
           ></textarea>
@@ -1885,7 +1904,7 @@
 
         <div class="composer-hint">
 
-          Echoverse Nova can make mistakes.
+          ECHOVERSE NOVA can make mistakes.
           Check important information.
 
         </div>
@@ -1957,7 +1976,7 @@
             </h2>
 
             <p>
-              Start a shared Echoverse Nova conversation
+              Start a shared ECHOVERSE NOVA conversation
               with your friends.
             </p>
 
@@ -2090,7 +2109,7 @@
             </h2>
 
             <p>
-              Manage your shared Echoverse Nova conversation.
+              Manage your shared ECHOVERSE NOVA conversation.
             </p>
 
           </div>

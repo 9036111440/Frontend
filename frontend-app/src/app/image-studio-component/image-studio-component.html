@@ -1,0 +1,167 @@
+<section class="image-studio">
+  <header class="image-studio-topbar">
+    <button type="button" class="image-back-button" (click)="goBack()">
+      <span aria-hidden="true">←</span> Workspaces
+    </button>
+    <div class="image-studio-brand"><span class="brand-sparkle">✦</span> ECHOVERSE NOVA IMAGE STUDIO</div>
+    <span class="image-studio-badge"><i></i> Creative mode</span>
+  </header>
+
+  <div class="image-studio-hero">
+    <div class="image-hero-copy">
+      <span class="image-eyebrow">IMAGINE IT · DESCRIBE IT · CREATE IT</span>
+      <h1>Your ideas,<br><span>made visible.</span></h1>
+      <p>Turn a simple sentence into original artwork. Describe the scene, choose a style, and let your imagination take shape.</p>
+      <div class="image-hero-tags">
+        <span>✦ Prompt to image</span>
+        <span>◈ Multiple art styles</span>
+        <span>↗ Download in PNG</span>
+      </div>
+    </div>
+
+    <div class="image-mascot-stage" aria-label="Anime-inspired creative ECHOVERSE NOVA mascot">
+      <span class="mascot-star star-one">✦</span>
+      <span class="mascot-star star-two">✧</span>
+      <span class="mascot-star star-three">✶</span>
+      <div class="mascot-orbit"></div>
+      <div class="mascot-speech">What's your<br>next idea?</div>
+      <div class="mascot-character">
+        <div class="mascot-hair"><span></span></div>
+        <div class="mascot-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mascot-mouth"></i><i class="blush blush-left"></i><i class="blush blush-right"></i></div>
+        <div class="mascot-neck"></div>
+        <div class="mascot-body"><span>✦</span></div>
+        <div class="mascot-arm arm-left"></div>
+        <div class="mascot-arm arm-right"></div>
+      </div>
+      <div class="mascot-palette">🎨</div>
+      <div class="mascot-canvas">🖼️</div>
+    </div>
+  </div>
+
+  <div class="image-studio-layout">
+    <div class="image-controls-column">
+      <section class="image-panel prompt-panel">
+        <div class="image-panel-heading">
+          <div><span class="image-step">01</span><div><span class="image-section-kicker">START WITH A THOUGHT</span><h2>Describe your image</h2></div></div>
+          <span class="prompt-sparkle">✧</span>
+        </div>
+        <label class="image-field-label" for="image-prompt">Your prompt</label>
+        <textarea
+          id="image-prompt"
+          [(ngModel)]="prompt"
+          maxlength="1500"
+          rows="5"
+          placeholder="Example: A cheerful anime girl walking through a magical Kyoto street during cherry blossom season, warm sunset, cinematic lighting..."
+          (ngModelChange)="errorMessage = ''; noticeMessage = ''"
+        ></textarea>
+        <div class="prompt-footer"><span>Be descriptive: subject, setting, lighting, mood and details.</span><strong>{{ promptLength }}/1500</strong></div>
+
+        <div class="prompt-examples-heading"><span>Need inspiration?</span><span>Tap an idea to use it</span></div>
+        <div class="prompt-examples">
+          @for (example of promptExamples; track example) {
+            <button type="button" (click)="useExample(example)">{{ example }}</button>
+          }
+        </div>
+      </section>
+
+      <section class="image-panel style-panel">
+        <div class="image-panel-heading compact-heading">
+          <div><span class="image-step">02</span><div><span class="image-section-kicker">PICK YOUR LOOK</span><h2>Choose an art style</h2></div></div>
+        </div>
+        <div class="style-grid">
+          @for (option of styleOptions; track option.value) {
+            <button type="button" class="style-option" [class.selected]="selectedStyle === option.value" (click)="selectedStyle = option.value">
+              <span class="style-option-icon">{{ option.icon }}</span>
+              <span><strong>{{ option.label }}</strong><small>{{ option.hint }}</small></span>
+              @if (selectedStyle === option.value) { <span class="style-check">✓</span> }
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="image-panel settings-panel">
+        <div class="image-panel-heading compact-heading">
+          <div><span class="image-step">03</span><div><span class="image-section-kicker">FINAL DETAILS</span><h2>Image settings</h2></div></div>
+        </div>
+        <div class="image-settings-grid">
+          <label>Composition
+            <select [(ngModel)]="selectedAspectRatio">
+              <option value="square">Balanced · square</option>
+              <option value="landscape">Wide cinematic scene</option>
+              <option value="portrait">Portrait subject</option>
+            </select>
+          </label>
+          <label>Render steps
+            <select [(ngModel)]="selectedQuality">
+              <option value="low">Draft · 4 steps</option>
+              <option value="medium">Balanced · 6 steps</option>
+              <option value="high">Detailed · 8 steps</option>
+            </select>
+          </label>
+        </div>
+        <div class="image-cost-note"><span>ⓘ</span> Uses Cloudflare Workers ECHOVERSE NOVA FLUX.1 schnell. Free daily Neuron limits apply; higher render steps use more of your allowance. The composition choice guides the layout but does not guarantee an exact pixel aspect ratio.</div>
+        <button type="button" class="generate-image-button" (click)="generateImage()" [disabled]="isGenerating || !prompt.trim()">
+          @if (isGenerating) {
+            <span class="button-spinner"></span> Creating your artwork...
+          } @else {
+            <span>✦</span> Create my image <span class="button-arrow">→</span>
+          }
+        </button>
+        @if (errorMessage) { <p class="image-feedback error-feedback" role="alert">{{ errorMessage }}</p> }
+        @if (noticeMessage) { <p class="image-feedback success-feedback" role="status">{{ noticeMessage }}</p> }
+      </section>
+    </div>
+
+    <aside class="image-preview-column">
+      <section class="image-preview-panel">
+        <div class="preview-heading"><div><span class="image-section-kicker">YOUR CANVAS</span><h2>Creation preview</h2></div><span class="preview-live-dot">LIVE</span></div>
+
+        @if (currentArtwork) {
+          <div class="generated-image-frame" >
+            <img [src]="currentArtwork.dataUrl" alt="ECHOVERSE NOVA-generated artwork" />
+          </div>
+          <div class="generated-image-details">
+            <span class="generated-style-chip">✦ {{ currentArtwork.style }}</span>
+            <span>{{ currentArtwork.createdAt | date:'mediumTime' }}</span>
+          </div>
+          <p class="generated-prompt">{{ currentArtwork.prompt }}</p>
+          <div class="preview-actions">
+            <button type="button" class="preview-download-button" (click)="downloadArtwork()"><span>↓</span> Download PNG</button>
+            <button type="button" class="preview-open-button" (click)="openFullSize()" aria-label="Open full-size image">↗</button>
+          </div>
+        } @else {
+          <div class="empty-canvas">
+            <div class="empty-canvas-art">
+              <span class="canvas-star canvas-star-a">✦</span>
+              <span class="canvas-star canvas-star-b">✧</span>
+              <div class="empty-canvas-picture"><span class="picture-sun"></span><span class="picture-mountain mountain-one"></span><span class="picture-mountain mountain-two"></span><span class="picture-flower">✿</span></div>
+              <span class="canvas-pencil">✎</span>
+            </div>
+            <h3>Your canvas is waiting</h3>
+            <p>Write a prompt and press <strong>Create my image</strong>. Your artwork will appear here.</p>
+            <div class="empty-canvas-hint"><span>✦</span> A little imagination goes a long way.</div>
+          </div>
+        }
+      </section>
+
+      <section class="image-history-panel">
+        <div class="history-heading"><div><span class="image-section-kicker">THIS SESSION</span><h3>Recent creations</h3></div><span class="history-count">{{ recentArtworks.length }}</span></div>
+        @if (recentArtworks.length) {
+          <div class="recent-artwork-grid">
+            @for (artwork of recentArtworks; track artwork.id) {
+              <button type="button" class="recent-artwork" [class.active]="currentArtwork?.id === artwork.id" (click)="selectArtwork(artwork)" [attr.aria-label]="'Show artwork: ' + artwork.prompt">
+                <img [src]="artwork.dataUrl" alt="" />
+              </button>
+            }
+          </div>
+        } @else {
+          <p class="no-history">Your latest images will appear here. They stay in this session until you leave the studio.</p>
+        }
+      </section>
+
+      <div class="image-safety-note"><span>♡</span><p>Use prompts for artwork you have the right to create. All prompts and generated images are subject to the image service's safety checks.</p></div>
+    </aside>
+  </div>
+
+  <footer class="image-studio-footer">Made for curious minds <span>✦</span> Powered by Cloudflare Workers ECHOVERSE NOVA · FLUX.1 schnell</footer>
+</section>
