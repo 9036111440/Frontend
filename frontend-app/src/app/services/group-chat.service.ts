@@ -141,7 +141,7 @@ export class GroupChatService {
 
 
   // ===================================================
-  // PENDING GROUP AI RESPONSE CALLBACKS
+  // PENDING GROUP Echoverse Nova RESPONSE CALLBACKS
   // ===================================================
 
   private groupAiResponseCallbacks:
@@ -366,7 +366,7 @@ export class GroupChatService {
 
 
     // -----------------------------------------------
-    // Group AI response
+    // Group Echoverse Nova response
     // -----------------------------------------------
 
     this.groupAiResponseCallbacks.forEach(
@@ -690,7 +690,7 @@ export class GroupChatService {
 
 
   // ===================================================
-  // ON GROUP AI RESPONSE
+  // ON GROUP Echoverse Nova RESPONSE
   // ===================================================
 
   onGroupAiResponse(

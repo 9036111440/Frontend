@@ -4,7 +4,7 @@
       <div class="career-hero-copy">
         <div class="career-eyebrow"><span class="career-eyebrow-dot"></span> CAREER GROWTH STUDIO</div>
         <h1>Make your next move <span>count.</span></h1>
-        <p>Build your profile, practise for top MNC roles, learn a new skill and meet your AI interview coach.</p>
+        <p>Build your profile, practise for top MNC roles, learn a new skill and meet your Echoverse Nova interview coach.</p>
         <div class="career-hero-tags">
           <span>✦ Beginner friendly</span><span>◷ Learn at your pace</span><span>♡ Built to help you grow</span>
         </div>
@@ -47,7 +47,7 @@
 
       <button type="button" class="career-feature-card mock-feature" (click)="openTool('mock-interview')">
         <span class="career-feature-art mock-art"><span class="art-mic">🎙</span><span class="art-wave">〰</span><i>✦</i></span>
-        <span class="career-card-copy"><span class="career-card-kicker">YOUR AI INTERVIEWER</span><strong>Mock Interview</strong><small>Upload your resume and job description for a 10-minute voice interview.</small><b>Meet the interviewer <span>→</span></b></span>
+        <span class="career-card-copy"><span class="career-card-kicker">YOUR Echoverse Nova INTERVIEWER</span><strong>Mock Interview</strong><small>Upload your resume and job description for a 10-minute voice interview.</small><b>Meet the interviewer <span>→</span></b></span>
         <span class="career-card-number">04</span>
       </button>
     </div>
@@ -135,7 +135,7 @@
     @if (activeTool === 'interview-prep') {
       <section class="career-panel">
         <div class="career-panel-heading">
-          <div><span class="career-panel-kicker">02 · CAMPUS & FRESHER PRACTICE</span><h2>Prepare for MNC interviews</h2><p>Choose a company and target role. Your AI coach will prepare ten MCQs with explanations.</p></div>
+          <div><span class="career-panel-kicker">02 · CAMPUS & FRESHER PRACTICE</span><h2>Prepare for MNC interviews</h2><p>Choose a company and target role. Your Echoverse Nova coach will prepare ten MCQs with explanations.</p></div>
           <span class="career-panel-emoji">🏢</span>
         </div>
 
@@ -147,7 +147,7 @@
               <label class="career-full-field">Difficulty<select [(ngModel)]="selectedLevel" name="selectedLevel"><option value="beginner">Beginner – fresher level</option><option value="intermediate">Intermediate – stronger practice</option></select></label>
             </div>
             <div class="career-company-chips"><span>Practice tracks</span><b>Infosys</b><b>TCS</b><b>Wipro</b><b>CTS</b><b>LTM</b><b>Capgemini</b></div>
-            <p class="career-disclaimer">These are AI-generated practice questions inspired by common entry-level topics. They are not official, leaked or guaranteed company interview questions.</p>
+            <p class="career-disclaimer">These are Echoverse Nova-generated practice questions inspired by common entry-level topics. They are not official, leaked or guaranteed company interview questions.</p>
             <button type="button" class="career-primary-button" (click)="generateInterviewQuestions()" [disabled]="isGeneratingQuestions">{{ isGeneratingQuestions ? 'Creating your practice set…' : 'Generate 10 practice questions →' }}</button>
           </div>
         }
@@ -219,7 +219,7 @@
     @if (activeTool === 'mock-interview') {
       <section class="career-panel">
         <div class="career-panel-heading">
-          <div><span class="career-panel-kicker">04 · REALISTIC VOICE PRACTICE</span><h2>AI mock interview</h2><p>Upload a resume and job description. The interviewer will ask up to ten questions in a timed ten-minute session.</p></div>
+          <div><span class="career-panel-kicker">04 · REALISTIC VOICE PRACTICE</span><h2>Echoverse Nova mock interview</h2><p>Upload a resume and job description. The interviewer will ask up to ten questions in a timed ten-minute session.</p></div>
           <span class="career-panel-emoji">🎙️</span>
         </div>
 
@@ -233,7 +233,7 @@
               <label class="career-full-field">Job description *<textarea [(ngModel)]="mockJobDescription" name="mockJobDescription" rows="6" placeholder="Paste the job description, key responsibilities and required skills here..."></textarea></label>
             </div>
             @if (mockResumeFile) { <div class="career-file-chip">📎 {{ mockResumeFile.name }} <span>{{ (mockResumeFile.size / 1024).toFixed(0) }} KB</span></div> }
-            <div class="career-privacy-note"><span>🔒</span><p>Your resume text and job description are sent to Groq AI to generate interview questions and feedback. The route processes them in memory and does not save them to MongoDB.</p></div>
+            <div class="career-privacy-note"><span>🔒</span><p>Your resume text and job description are sent to Groq Echoverse Nova to generate interview questions and feedback. The route processes them in memory and does not save them to MongoDB.</p></div>
             <label class="mock-consent-row"><input type="checkbox" [(ngModel)]="mockPrivacyConsent" name="mockPrivacyConsent"><span>I understand and consent to sending my resume text and job description to Groq for this interview.</span></label>
             <button type="button" class="career-primary-button" (click)="beginMockInterview()" [disabled]="mockInterviewLoading || !mockPrivacyConsent">{{ mockInterviewLoading ? 'Preparing your interview…' : 'Start 10-minute mock interview →' }}</button>
           </div>
@@ -244,7 +244,7 @@
             <div class="mock-session-topline"><span><i></i> LIVE INTERVIEW</span><strong [class.timer-warning]="mockSecondsRemaining <= 60">{{ mockTimeDisplay }}</strong></div>
             <div class="career-progress-track"><span [style.width.%]="(mockQuestionNumber / 10) * 100"></span></div>
             <div class="mock-question-label">QUESTION {{ mockQuestionNumber }} OF 10 <span>{{ mockHistory.length }} answers submitted</span></div>
-            <div class="mock-interviewer-row"><div class="mock-interviewer-avatar">✦</div><div><strong>Your AI interviewer</strong><small>{{ mockCompany }} · {{ mockRole }}</small></div><button type="button" class="mock-repeat-button" (click)="speakMockQuestion()">🔊 Repeat question</button></div>
+            <div class="mock-interviewer-row"><div class="mock-interviewer-avatar">✦</div><div><strong>Your Echoverse Nova interviewer</strong><small>{{ mockCompany }} · {{ mockRole }}</small></div><button type="button" class="mock-repeat-button" (click)="speakMockQuestion()">🔊 Repeat question</button></div>
             <div class="mock-question-bubble"><span>INTERVIEWER ASKS</span><h3>{{ mockQuestion }}</h3></div>
             <label class="mock-answer-label">YOUR ANSWER<textarea [(ngModel)]="mockAnswer" name="mockAnswer" rows="5" placeholder="Speak your answer using the microphone, or type it here..."></textarea></label>
             <div class="mock-voice-actions"><button type="button" class="mock-mic-button" [class.listening]="isListening" (click)="isListening ? stopListening() : startListening()">{{ isListening ? '■ Stop listening' : '🎙 Start speaking' }}</button><small>{{ isListening ? 'Listening… speak clearly and naturally.' : 'Microphone input uses your browser speech-recognition support. Typing is always available.' }}</small></div>

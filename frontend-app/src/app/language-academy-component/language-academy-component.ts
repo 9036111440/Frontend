@@ -452,7 +452,7 @@ export class LanguageAcademyComponent implements OnDestroy {
         if (requestId !== this.mentorRequestId || this.selectedLanguage !== languageId) return;
         console.error('Language mentor request failed:', error);
         this.mentorError = error?.error?.message ||
-          'Could not reach your AI mentor. Check the backend and try again.';
+          'Could not reach your Echoverse Nova mentor. Check the backend and try again.';
         this.mentorLoading = false;
         this.cdr.markForCheck();
       }
@@ -646,7 +646,7 @@ export class LanguageAcademyComponent implements OnDestroy {
       pdf.setTextColor(111, 83, 157);
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(14);
-      pdf.text('AI LANGUAGE ACADEMY', 148.5, 38, { align: 'center' });
+      pdf.text('Echoverse Nova LANGUAGE ACADEMY', 148.5, 38, { align: 'center' });
       pdf.setFontSize(29);
       pdf.text('CERTIFICATE OF COMPLETION', 148.5, 62, { align: 'center' });
       pdf.setTextColor(91, 91, 110);
@@ -672,7 +672,7 @@ export class LanguageAcademyComponent implements OnDestroy {
       pdf.setFontSize(9);
       pdf.text(`Certificate ID: ${certificateId}`, 148.5, 169, { align: 'center' });
       pdf.text('A course-completion record issued by this learning application; not an accredited language qualification.', 148.5, 181, { align: 'center', maxWidth: 245 });
-      pdf.save(`AI-Language-Academy-${course.id}-certificate.pdf`);
+      pdf.save(`Echoverse Nova-Language-Academy-${course.id}-certificate.pdf`);
     } catch (error) {
       console.error('Certificate generation failed:', error);
       this.certificateError = 'Could not create the certificate. Make sure jspdf is installed (npm install jspdf).';

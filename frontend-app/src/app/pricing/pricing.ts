@@ -140,7 +140,7 @@ export class Pricing {
 
               ? `${user.firstName || ''} ${user.lastName || ''}`.trim()
 
-              : 'AI Chat User';
+              : 'Echoverse Nova Chat User';
 
 
           const customerEmail =
@@ -166,10 +166,10 @@ export class Pricing {
               order.currency,
 
             name:
-              'AI Chatbot',
+              'Echoverse Nova Chatbot',
 
             description:
-              'AI Chatbot Pro Plan',
+              'Echoverse Nova Chatbot Pro Plan',
 
             order_id:
               order.orderId,

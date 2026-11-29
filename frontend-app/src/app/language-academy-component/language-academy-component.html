@@ -8,7 +8,7 @@
       <span class="academy-brand-icon">あ</span>
       <span>LANGUAGE ACADEMY</span>
     </div>
-    <span class="academy-ai-pill"><i></i> AI mentor</span>
+    <span class="academy-ai-pill"><i></i> Echoverse Nova mentor</span>
   </header>
 
   @if (view === 'catalog') {
@@ -16,7 +16,7 @@
       <div class="language-hero-copy">
         <span class="language-eyebrow">A LITTLE PRACTICE. A BIGGER WORLD.</span>
         <h1>Say hello to a<br><span>new language.</span></h1>
-        <p>Learn useful phrases, speak with your AI mentor and build confidence one small lesson at a time.</p>
+        <p>Learn useful phrases, speak with your Echoverse Nova mentor and build confidence one small lesson at a time.</p>
         <div class="hero-feature-row">
           <span>✦ Beginner friendly</span>
           <span>◉ Voice practice</span>
@@ -93,7 +93,7 @@
     <div class="course-action-row">
       <button type="button" class="mentor-action-card" (click)="openMentor()">
         <span class="action-art">🎧</span>
-        <span><strong>Talk with your AI mentor</strong><small>Speak or type. Practise a real conversation.</small></span>
+        <span><strong>Talk with your Echoverse Nova mentor</strong><small>Speak or type. Practise a real conversation.</small></span>
         <b>→</b>
       </button>
       <button type="button" class="test-action-card" [disabled]="!canTakeTest" (click)="startTest()">
@@ -155,7 +155,7 @@
       </div>
       @if (voiceError) { <p class="mentor-inline-error">{{ voiceError }}</p> }
       <div class="lesson-footer-actions">
-        <button type="button" class="secondary-academy-button" (click)="openMentor()">Ask my AI mentor</button>
+        <button type="button" class="secondary-academy-button" (click)="openMentor()">Ask my Echoverse Nova mentor</button>
         <button type="button" class="primary-academy-button" (click)="markLessonComplete()">{{ isLessonComplete(activeLesson.id) ? 'Back to course' : 'Mark lesson complete' }} <span>✓</span></button>
       </div>
     </div>
@@ -173,7 +173,7 @@
         @for (item of mentorMessages; track $index) {
           <div class="mentor-message-row" [class.from-learner]="item.role === 'user'">
             @if (item.role === 'assistant') { <span class="chat-mascot">🌸</span> }
-            <div class="mentor-message-bubble"><span class="message-role">{{ item.role === 'assistant' ? 'AI MENTOR' : 'YOU' }}</span><p>{{ item.content }}</p>@if (item.role === 'assistant') { <button type="button" class="message-speak-button" (click)="speak(item.content)">▶ Listen to reply</button> }</div>
+            <div class="mentor-message-bubble"><span class="message-role">{{ item.role === 'assistant' ? 'Echoverse Nova MENTOR' : 'YOU' }}</span><p>{{ item.content }}</p>@if (item.role === 'assistant') { <button type="button" class="message-speak-button" (click)="speak(item.content)">▶ Listen to reply</button> }</div>
             @if (item.role === 'user') { <span class="learner-avatar">YOU</span> }
           </div>
         }
@@ -193,7 +193,7 @@
         <input [(ngModel)]="mentorInput" [disabled]="mentorLoading" (keyup.enter)="sendMentorMessage()" [placeholder]="'Type in ' + course.name + ' or English…'" />
         <button type="button" class="mentor-send-button" [disabled]="mentorLoading || !mentorInput.trim()" (click)="sendMentorMessage()">Send <span>→</span></button>
       </div>
-      <div class="mentor-privacy-note">Voice input uses your browser's speech recognition. The recognised text is sent to your AI mentor; raw microphone audio is not uploaded by this feature. Typed practice is always available.</div>
+      <div class="mentor-privacy-note">Voice input uses your browser's speech recognition. The recognised text is sent to your Echoverse Nova mentor; raw microphone audio is not uploaded by this feature. Typed practice is always available.</div>
     </div>
   }
 
