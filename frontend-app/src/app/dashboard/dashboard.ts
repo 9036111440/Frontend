@@ -27,6 +27,11 @@ import {
   VoiceService
 } from '../services/voice.service';
 
+import { WellnessService } from '../services/wellness.service';
+import type { WellnessPlan, WellnessRequest } from '../services/wellness.service';
+import { CareerWorkspace } from '../career-workspace/career-workspace';
+import { MusicAcademyComponent } from '../music-academy-component/music-academy-component';
+
 import {
   NzButtonModule
 } from 'ng-zorro-antd/button';
@@ -180,9 +185,11 @@ interface StudyTodo {
   createdAt: string;
 }
 
-type WorkspaceMode = 'home' | 'chat' | 'study' | 'music';
+type WorkspaceMode = 'home' | 'chat' | 'study' | 'music' | 'wellness' | 'career';
 type StudyTool = 'todo' | 'pomodoro' | 'mock-test' | 'explain' | 'code-editor';
 type StudyPdfAction = 'mock-test' | 'explain';
+type WellnessActivity = 'meditation' | 'workout';
+type WellnessDuration = 15 | 30 | 45;
 
 
 // =====================================================
@@ -207,7 +214,10 @@ type StudyPdfAction = 'mock-test' | 'explain';
 
     NzInputModule,
 
-    NzIconModule
+    NzIconModule,
+
+    CareerWorkspace,
+    MusicAcademyComponent
 
   ],
 
@@ -254,6 +264,29 @@ export class Dashboard
   studyToolNotice = '';
 
   pendingStudyPdfAction: StudyPdfAction = 'mock-test';
+
+  // ===================================================
+  // WELLNESS STUDIO
+  // ===================================================
+
+  showMoreWorkspaces = false;
+  activeWellnessTool: WellnessActivity | null = null;
+  wellnessDurations: WellnessDuration[] = [15, 30, 45];
+  wellnessDuration: WellnessDuration = 15;
+  wellnessFocus = 'stress reset';
+  wellnessFitnessLevel: 'beginner' | 'intermediate' = 'beginner';
+  wellnessLoading = false;
+  wellnessError = '';
+  wellnessPlan: WellnessPlan | null = null;
+  wellnessSessionStarted = false;
+  wellnessSessionComplete = false;
+  wellnessIsRunning = false;
+  wellnessCurrentStepIndex = 0;
+  wellnessSecondsRemaining = 0;
+  wellnessNarrationEnabled = false;
+  wellnessTodaySessions = 0;
+  wellnessTodayMinutes = 0;
+  private wellnessTimer: ReturnType<typeof setInterval> | null = null;
 
   // ===================================================
   // ANIMATED STUDY TEACHER
@@ -592,7 +625,9 @@ private activeAudioUrl: string | null = null;
     private groupChatService:
       GroupChatService,
 
-    private voiceService: VoiceService
+    private voiceService: VoiceService,
+
+    private wellnessService: WellnessService
 
   ) {}
 
@@ -606,6 +641,8 @@ private activeAudioUrl: string | null = null;
     this.loadUser();
 
     this.loadStudyTodos();
+
+    this.loadWellnessStats();
 
     this.loadConversations();
 
@@ -825,6 +862,8 @@ this.groupChatService.onGroupAiResponse(
   ngOnDestroy(): void {
 
     this.clearPomodoroInterval();
+    this.clearWellnessTimer();
+    this.stopWellnessNarration();
 
     this.codeEditorRunToken += 1;
 
@@ -1432,6 +1471,11 @@ private revokeActiveAudioUrl(): void {
 
   selectWorkspace(mode: WorkspaceMode): void {
 
+    this.clearWellnessTimer();
+    this.stopWellnessNarration();
+    this.wellnessIsRunning = false;
+    this.wellnessSessionStarted = false;
+
     if (this.isGroupChat && this.conversationId) {
       this.groupChatService.leaveGroup(this.conversationId);
     }
@@ -1443,6 +1487,11 @@ private revokeActiveAudioUrl(): void {
     this.message = '';
     this.selectedFile = null;
     this.activeStudyTool = null;
+    this.activeWellnessTool = null;
+    this.wellnessPlan = null;
+    this.wellnessSessionComplete = false;
+    this.wellnessError = '';
+    this.showMoreWorkspaces = false;
     this.studyToolNotice = '';
     this.speakNextVoiceReply = false;
     this.isLoading = false;
@@ -1573,7 +1622,9 @@ private revokeActiveAudioUrl(): void {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const container = this.messagesContainer?.nativeElement;
-        const panel = document.getElementById('active-study-tool-panel');
+        const panel =
+          document.getElementById('active-study-tool-panel') ||
+          document.getElementById('active-wellness-panel');
 
         if (!container || !panel) {
           panel?.scrollIntoView({
@@ -1603,6 +1654,337 @@ private revokeActiveAudioUrl(): void {
     this.activeStudyTool = null;
     this.studyToolNotice = '';
     this.cdr.markForCheck();
+  }
+
+
+  // ===================================================
+  // WELLNESS STUDIO
+  // ===================================================
+
+  toggleMoreWorkspaces(): void {
+    this.showMoreWorkspaces = !this.showMoreWorkspaces;
+    this.cdr.markForCheck();
+  }
+
+  openWellnessTool(activity: WellnessActivity): void {
+    this.clearWellnessTimer();
+    this.stopWellnessNarration();
+    this.activeWellnessTool = activity;
+    this.wellnessIsRunning = false;
+    this.wellnessDuration = 15;
+    this.wellnessFocus = activity === 'meditation' ? 'stress reset' : 'low-impact full body';
+    this.wellnessFitnessLevel = 'beginner';
+    this.wellnessPlan = null;
+    this.wellnessSessionStarted = false;
+    this.wellnessSessionComplete = false;
+    this.wellnessError = '';
+    this.wellnessNarrationEnabled = false;
+    this.cdr.detectChanges();
+    this.scrollStudyToolIntoView();
+  }
+
+  closeWellnessTool(): void {
+    this.clearWellnessTimer();
+    this.stopWellnessNarration();
+    this.activeWellnessTool = null;
+    this.wellnessPlan = null;
+    this.wellnessIsRunning = false;
+    this.wellnessSessionStarted = false;
+    this.wellnessSessionComplete = false;
+    this.wellnessIsRunning = false;
+    this.wellnessError = '';
+    this.wellnessNarrationEnabled = false;
+    this.cdr.markForCheck();
+  }
+
+  setWellnessDuration(duration: WellnessDuration): void {
+    if (![15, 30, 45].includes(duration)) {
+      return;
+    }
+    this.wellnessDuration = duration;
+  }
+
+  generateWellnessPlan(): void {
+    if (!this.activeWellnessTool || this.wellnessLoading) {
+      return;
+    }
+
+    const request: WellnessRequest = {
+      activity: this.activeWellnessTool,
+      durationMinutes: this.wellnessDuration,
+      focus: this.wellnessFocus,
+      fitnessLevel: this.wellnessFitnessLevel
+    };
+
+    this.wellnessLoading = true;
+    this.wellnessError = '';
+    this.wellnessPlan = null;
+    this.cdr.markForCheck();
+
+    this.wellnessService.generatePlan(request).subscribe({
+      next: (response) => {
+        this.wellnessPlan = response.plan;
+        this.wellnessCurrentStepIndex = 0;
+        this.wellnessSecondsRemaining =
+          response.plan.steps[0]?.durationSeconds || this.wellnessDuration * 60;
+        this.wellnessSessionStarted = false;
+        this.wellnessSessionComplete = false;
+        this.wellnessLoading = false;
+        this.cdr.markForCheck();
+        this.scrollStudyToolIntoView();
+      },
+      error: (error) => {
+        console.error('Wellness plan generation failed:', error);
+        this.wellnessError =
+          error?.error?.message ||
+          'Could not create your session right now. Please try again.';
+        this.wellnessLoading = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  regenerateWellnessPlan(): void {
+    this.wellnessPlan = null;
+    this.wellnessSessionStarted = false;
+    this.wellnessSessionComplete = false;
+    this.generateWellnessPlan();
+  }
+
+  startWellnessSession(): void {
+    if (!this.wellnessPlan?.steps?.length) {
+      return;
+    }
+
+    this.wellnessSessionStarted = true;
+    this.wellnessSessionComplete = false;
+    this.wellnessCurrentStepIndex = 0;
+    this.wellnessSecondsRemaining =
+      this.wellnessPlan.steps[0].durationSeconds;
+    this.wellnessIsRunning = true;
+    this.startWellnessTimer();
+    this.announceWellnessStep();
+    this.cdr.markForCheck();
+  }
+
+  resumeWellnessSession(): void {
+    if (!this.wellnessPlan || this.wellnessSessionComplete) {
+      return;
+    }
+    this.wellnessIsRunning = true;
+    this.startWellnessTimer();
+    this.announceWellnessStep();
+    this.cdr.markForCheck();
+  }
+
+  pauseWellnessSession(): void {
+    this.clearWellnessTimer();
+    this.wellnessIsRunning = false;
+    this.stopWellnessNarration();
+    this.cdr.markForCheck();
+  }
+
+  private startWellnessTimer(): void {
+    this.clearWellnessTimer();
+    this.wellnessTimer = setInterval(() => {
+      if (!this.wellnessIsRunning) {
+        return;
+      }
+
+      if (this.wellnessSecondsRemaining > 1) {
+        this.wellnessSecondsRemaining -= 1;
+      } else {
+        this.advanceWellnessStep();
+      }
+
+      this.cdr.markForCheck();
+    }, 1000);
+  }
+
+  private clearWellnessTimer(): void {
+    if (this.wellnessTimer) {
+      clearInterval(this.wellnessTimer);
+      this.wellnessTimer = null;
+    }
+  }
+
+  nextWellnessStep(): void {
+    if (!this.wellnessPlan || this.wellnessSessionComplete) {
+      return;
+    }
+    this.advanceWellnessStep();
+    this.cdr.markForCheck();
+  }
+
+  private advanceWellnessStep(): void {
+    if (!this.wellnessPlan) {
+      return;
+    }
+
+    const nextIndex = this.wellnessCurrentStepIndex + 1;
+    if (nextIndex >= this.wellnessPlan.steps.length) {
+      this.completeWellnessSession();
+      return;
+    }
+
+    this.wellnessCurrentStepIndex = nextIndex;
+    this.wellnessSecondsRemaining =
+      this.wellnessPlan.steps[nextIndex].durationSeconds;
+    this.announceWellnessStep();
+  }
+
+  private completeWellnessSession(): void {
+    this.clearWellnessTimer();
+    this.wellnessIsRunning = false;
+    this.wellnessSessionComplete = true;
+    this.stopWellnessNarration();
+    this.recordWellnessCompletion();
+    this.cdr.markForCheck();
+  }
+
+  endWellnessSession(): void {
+    this.clearWellnessTimer();
+    this.stopWellnessNarration();
+    this.wellnessIsRunning = false;
+    this.wellnessSessionStarted = false;
+    this.wellnessSessionComplete = false;
+    this.wellnessPlan = null;
+    this.wellnessNarrationEnabled = false;
+    this.cdr.markForCheck();
+  }
+
+  startAnotherWellnessSession(): void {
+    const activity = this.activeWellnessTool;
+    if (activity) {
+      this.openWellnessTool(activity);
+    } else {
+      this.activeWellnessTool = null;
+      this.wellnessSessionComplete = false;
+    }
+  }
+
+  get wellnessCurrentStep() {
+    return this.wellnessPlan?.steps?.[this.wellnessCurrentStepIndex] || null;
+  }
+
+  get wellnessTimeDisplay(): string {
+    const minutes = Math.floor(this.wellnessSecondsRemaining / 60);
+    const seconds = this.wellnessSecondsRemaining % 60;
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+
+  get wellnessProgressPercent(): number {
+    if (!this.wellnessPlan?.steps?.length) {
+      return 0;
+    }
+
+    const totalSeconds = this.wellnessPlan.steps.reduce(
+      (total, step) => total + step.durationSeconds,
+      0
+    );
+    const elapsedBeforeCurrent = this.wellnessPlan.steps
+      .slice(0, this.wellnessCurrentStepIndex)
+      .reduce((total, step) => total + step.durationSeconds, 0);
+    const currentStep = this.wellnessCurrentStep;
+    const elapsedCurrent = currentStep
+      ? Math.max(0, currentStep.durationSeconds - this.wellnessSecondsRemaining)
+      : 0;
+
+    return Math.min(100, Math.round(
+      ((elapsedBeforeCurrent + elapsedCurrent) / Math.max(1, totalSeconds)) * 100
+    ));
+  }
+
+  formatWellnessDuration(seconds: number): string {
+    const safeSeconds = Math.max(0, Math.floor(seconds || 0));
+    const minutes = Math.floor(safeSeconds / 60);
+    const remainder = safeSeconds % 60;
+    return remainder ? `${minutes}m ${remainder}s` : `${minutes} min`;
+  }
+
+  toggleWellnessNarration(): void {
+    this.wellnessNarrationEnabled = !this.wellnessNarrationEnabled;
+    if (this.wellnessNarrationEnabled) {
+      this.announceWellnessStep();
+    } else {
+      this.stopWellnessNarration();
+    }
+  }
+
+  private announceWellnessStep(): void {
+    if (
+      !this.wellnessNarrationEnabled ||
+      !this.wellnessCurrentStep ||
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window)
+    ) {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const step = this.wellnessCurrentStep;
+    const utterance = new SpeechSynthesisUtterance(
+      `${step.title}. ${step.description}`
+    );
+    utterance.rate = this.activeWellnessTool === 'meditation' ? 0.82 : 1;
+    utterance.pitch = this.activeWellnessTool === 'meditation' ? 0.9 : 1;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  private stopWellnessNarration(): void {
+    if (
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window
+    ) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  private getWellnessStatsKey(): string {
+    return `ai-chat-wellness-stats-${this.user?.id || 'guest'}`;
+  }
+
+  private getWellnessLocalDateKey(): string {
+    const date = new Date();
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  loadWellnessStats(): void {
+    try {
+      const saved = localStorage.getItem(this.getWellnessStatsKey());
+      const stats = saved ? JSON.parse(saved) : null;
+      const today = this.getWellnessLocalDateKey();
+      if (stats?.date === today) {
+        this.wellnessTodaySessions = Number(stats.sessions) || 0;
+        this.wellnessTodayMinutes = Number(stats.minutes) || 0;
+      } else {
+        this.wellnessTodaySessions = 0;
+        this.wellnessTodayMinutes = 0;
+      }
+    } catch (error) {
+      console.warn('Could not load wellness stats:', error);
+      this.wellnessTodaySessions = 0;
+      this.wellnessTodayMinutes = 0;
+    }
+  }
+
+  private recordWellnessCompletion(): void {
+    const today = this.getWellnessLocalDateKey();
+    this.wellnessTodaySessions += 1;
+    this.wellnessTodayMinutes += this.wellnessDuration;
+
+    try {
+      localStorage.setItem(this.getWellnessStatsKey(), JSON.stringify({
+        date: today,
+        sessions: this.wellnessTodaySessions,
+        minutes: this.wellnessTodayMinutes
+      }));
+    } catch (error) {
+      console.warn('Could not save wellness stats:', error);
+    }
   }
 
 
@@ -3943,6 +4325,16 @@ openConversation(
 // ===================================================
 
 newChat(): void {
+
+  this.clearWellnessTimer();
+  this.stopWellnessNarration();
+  this.wellnessIsRunning = false;
+  this.wellnessSessionStarted = false;
+  this.activeWellnessTool = null;
+  this.wellnessPlan = null;
+  this.wellnessSessionComplete = false;
+  this.wellnessError = '';
+  this.showMoreWorkspaces = false;
 
   this.workspaceMode = 'home';
   this.activeStudyTool = null;

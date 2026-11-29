@@ -5975,3 +5975,1219 @@
     animation: none;
   }
 }
+
+
+/* =========================================================
+   MIND & BODY WELLNESS STUDIO
+   ========================================================= */
+
+.wellness-sidebar-link {
+  color: #b8e7d0 !important;
+}
+
+.wellness-sub-link {
+  margin-left: 12px;
+  width: calc(100% - 12px) !important;
+  color: #b6dfce !important;
+  background: rgba(65, 170, 126, .10) !important;
+}
+
+.more-chevron {
+  margin-left: auto;
+  font-size: 17px;
+  color: #9fb7ae;
+}
+
+.add-more-workspace-card {
+  border-style: dashed !important;
+  border-color: #c8c5e8 !important;
+  background: linear-gradient(135deg, #fbfaff, #f3f5ff) !important;
+}
+
+.add-more-workspace-card .workspace-card-icon {
+  background: #e9e8ff !important;
+  color: #6864c8 !important;
+}
+
+.wellness-workspace-card {
+  border-color: #cfe9d9 !important;
+  background: linear-gradient(135deg, #f7fff9, #edf9f1) !important;
+}
+
+.wellness-workspace-card .workspace-card-icon {
+  background: #dff4e7 !important;
+  color: #277a55 !important;
+  font-size: 23px;
+}
+
+.wellness-heading-row {
+  margin-bottom: 8px;
+}
+
+.wellness-pill {
+  background: #eaf7ef !important;
+  color: #317a58 !important;
+}
+
+.wellness-hero {
+  width: min(100%, 970px);
+  min-height: 225px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  margin: 8px auto 18px;
+  padding: 26px 30px;
+  overflow: hidden;
+  border: 1px solid #dceee2;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 5% 0%, rgba(255,255,255,.95), transparent 35%),
+    linear-gradient(120deg, #f0fbf4 0%, #f3f8f1 46%, #f1f5ff 100%);
+  box-shadow: 0 16px 34px rgba(49, 116, 81, .08);
+  text-align: left;
+  animation: wellness-enter .55s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.wellness-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.wellness-eyebrow,
+.wellness-panel-kicker,
+.wellness-card-kicker {
+  display: block;
+  color: #478568;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.wellness-hero h1 {
+  margin: 9px 0 7px;
+  color: #203b31;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 850;
+  letter-spacing: -1.2px;
+  line-height: 1.08;
+}
+
+.wellness-hero p {
+  max-width: 490px;
+  margin: 0;
+  color: #60766b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.wellness-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.wellness-hero-tags span {
+  padding: 7px 9px;
+  border: 1px solid rgba(95, 151, 119, .16);
+  border-radius: 999px;
+  background: rgba(255,255,255,.65);
+  color: #507865;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.wellness-orbit-scene {
+  position: relative;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wellness-sun {
+  position: relative;
+  z-index: 2;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff9d7 0%, #f5dca0 45%, #e9b86f 100%);
+  box-shadow: 0 0 0 15px rgba(255, 225, 161, .16), 0 0 48px rgba(238, 190, 116, .45);
+  animation: wellness-sun-float 5s ease-in-out infinite;
+}
+
+.wellness-orbit {
+  position: absolute;
+  width: 165px;
+  height: 165px;
+  border: 1px solid rgba(112, 166, 135, .30);
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleX(1.65);
+}
+
+.orbit-one {
+  animation: wellness-orbit 13s linear infinite;
+}
+
+.orbit-two {
+  width: 125px;
+  height: 125px;
+  border-color: rgba(153, 178, 219, .40);
+  transform: rotate(35deg) scaleX(1.75);
+  animation: wellness-orbit-reverse 16s linear infinite;
+}
+
+.wellness-plant {
+  position: absolute;
+  z-index: 3;
+  font-size: 29px;
+  filter: drop-shadow(0 8px 7px rgba(53, 94, 70, .16));
+}
+
+.plant-left {
+  left: 12%;
+  bottom: 17px;
+  transform: rotate(-16deg);
+  animation: wellness-leaf-sway 4s ease-in-out infinite;
+}
+
+.plant-right {
+  right: 12%;
+  top: 14px;
+  transform: rotate(18deg);
+  animation: wellness-leaf-sway 4.7s ease-in-out infinite reverse;
+}
+
+.wellness-scene-caption {
+  position: absolute;
+  bottom: 0;
+  color: #72927f;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 2.1px;
+}
+
+.wellness-mini-stats {
+  width: min(100%, 850px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 auto 25px;
+}
+
+.wellness-mini-stats > div {
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 31px 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 8px;
+  padding: 11px 14px;
+  border: 1px solid #e8eee9;
+  border-radius: 13px;
+  background: rgba(255,255,255,.85);
+  text-align: left;
+}
+
+.wellness-stat-icon {
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #eff8f1;
+  font-size: 14px;
+}
+
+.wellness-mini-stats strong {
+  color: #2d503c;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+.wellness-mini-stats small {
+  margin-top: 4px;
+  color: #8a9b90;
+  font-size: 9px;
+}
+
+.wellness-section-heading {
+  width: min(100%, 850px);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 auto 12px;
+  text-align: left;
+}
+
+.wellness-section-heading span {
+  color: #6f9b7d;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.wellness-section-heading h2 {
+  margin: 4px 0 0;
+  color: #273c31;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.wellness-section-heading > small {
+  color: #91a197;
+  font-size: 10px;
+}
+
+.wellness-experience-grid {
+  width: min(100%, 850px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 0 auto;
+}
+
+.wellness-experience-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e4ece6;
+  border-radius: 18px;
+  background: #fff;
+  color: #24382d;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 9px 25px rgba(42, 91, 60, .055);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.wellness-experience-card:hover {
+  transform: translateY(-5px);
+  border-color: #b9ddc4;
+  box-shadow: 0 17px 30px rgba(42, 91, 60, .12);
+}
+
+.wellness-card-art {
+  position: relative;
+  min-height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.meditation-art {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,255,255,.85), transparent 24%),
+    linear-gradient(125deg, #d9f0e5 0%, #e8f4ee 55%, #e9e8fa 100%);
+}
+
+.workout-art {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255,255,255,.8), transparent 25%),
+    linear-gradient(125deg, #fff0d9 0%, #ffeadf 52%, #f4e5ef 100%);
+}
+
+.meditation-moon {
+  position: absolute;
+  top: 10px;
+  right: 22%;
+  color: #8ca6a0;
+  font-size: 35px;
+  animation: wellness-moon-drift 5s ease-in-out infinite;
+}
+
+.meditation-person,
+.workout-figure {
+  position: relative;
+  z-index: 2;
+  font-size: 57px;
+  filter: drop-shadow(0 9px 6px rgba(62, 93, 75, .12));
+  animation: wellness-character-float 3.7s ease-in-out infinite;
+}
+
+.meditation-stars {
+  position: absolute;
+  left: 17%;
+  bottom: 17px;
+  color: #799f8a;
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.workout-spark {
+  position: absolute;
+  color: #d68e47;
+  font-size: 24px;
+}
+
+.spark-a { top: 20px; left: 22%; animation: wellness-twinkle 2s ease-in-out infinite; }
+.spark-b { right: 21%; bottom: 18px; animation: wellness-twinkle 2.5s ease-in-out infinite reverse; }
+
+.wellness-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 17px 18px 16px;
+}
+
+.wellness-card-kicker {
+  color: #7aa18a;
+  font-size: 8px;
+}
+
+.wellness-card-content > strong {
+  color: #294234;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.wellness-card-content > small {
+  min-height: 37px;
+  color: #7c8f83;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.wellness-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 11px;
+  border-top: 1px solid #edf2ee;
+}
+
+.wellness-card-bottom > span {
+  color: #8c9b91;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.wellness-card-bottom b {
+  color: #39805a;
+  font-size: 10px;
+}
+
+.wellness-card-bottom b span {
+  margin-left: 4px;
+}
+
+.wellness-gentle-reminder {
+  width: min(100%, 850px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px auto 0;
+  padding: 12px 15px;
+  border: 1px solid #e8eee7;
+  border-radius: 12px;
+  background: #f9fcf8;
+  text-align: left;
+}
+
+.wellness-gentle-reminder > span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: #fff3d9;
+  color: #b98534;
+}
+
+.wellness-gentle-reminder p {
+  margin: 0;
+  color: #829087;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.wellness-gentle-reminder strong {
+  color: #4d715b;
+}
+
+.wellness-panel {
+  width: min(100%, 850px);
+  box-sizing: border-box;
+  margin: 22px auto 0;
+  padding: 23px;
+  border: 1px solid #e1ebe3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 35px rgba(40, 80, 55, .07);
+  text-align: left;
+  animation: wellness-enter .36s ease both;
+}
+
+.wellness-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.wellness-panel-heading h2 {
+  margin: 6px 0 5px;
+  color: #263d31;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -.4px;
+}
+
+.wellness-panel-heading p {
+  max-width: 630px;
+  margin: 0;
+  color: #819087;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.wellness-close-button {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e8eee9;
+  border-radius: 9px;
+  background: #f8fbf8;
+  color: #718278;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.wellness-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 17px 0;
+}
+
+.wellness-field-group > label {
+  color: #72877a;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.25px;
+}
+
+.wellness-duration-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wellness-duration-options button {
+  min-height: 63px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid #e5ece6;
+  border-radius: 12px;
+  background: #fbfdfb;
+  color: #73877b;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.wellness-duration-options button strong {
+  color: #3e5b49;
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.wellness-duration-options button small {
+  color: #9aa99f;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.wellness-duration-options button.selected {
+  border-color: #75b58a;
+  background: #eff9f1;
+  box-shadow: 0 0 0 3px rgba(102, 173, 127, .10);
+}
+
+.wellness-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.wellness-choice-grid button {
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #e7eee8;
+  border-radius: 12px;
+  background: #fbfdfb;
+  text-align: left;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.wellness-choice-grid button.selected {
+  border-color: #80bc92;
+  background: #f0f9f2;
+}
+
+.wellness-choice-grid button > span {
+  font-size: 17px;
+}
+
+.wellness-choice-grid button strong {
+  color: #385844;
+  font-size: 10px;
+}
+
+.wellness-choice-grid button small {
+  color: #92a097;
+  font-size: 9px;
+}
+
+.wellness-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wellness-field-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2ebe4;
+  border-radius: 10px;
+  background: #fbfdfb;
+  color: #3c5344;
+  font: inherit;
+  font-size: 11px;
+}
+
+.wellness-privacy-note,
+.wellness-ai-note {
+  display: block;
+  color: #91a097;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.wellness-error-message {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border: 1px solid #f0d0ca;
+  border-radius: 10px;
+  background: #fff7f5;
+  color: #a94e40;
+  font-size: 10px;
+}
+
+.wellness-setup-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.wellness-primary-button,
+.wellness-secondary-button {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.wellness-primary-button {
+  border: 1px solid #5e9d73;
+  background: linear-gradient(135deg, #4d9668, #397c57);
+  color: #fff;
+  box-shadow: 0 7px 16px rgba(57, 124, 87, .16);
+}
+
+.wellness-primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 19px rgba(57, 124, 87, .22);
+}
+
+.wellness-primary-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.wellness-secondary-button {
+  border: 1px solid #e1eae3;
+  background: #fff;
+  color: #63796a;
+}
+
+.wellness-button-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: wellness-spin .8s linear infinite;
+}
+
+.wellness-ai-note {
+  margin-top: 10px;
+  text-align: right;
+}
+
+.wellness-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 15px;
+}
+
+.wellness-plan-meta span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #f0f7f1;
+  color: #64836e;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.wellness-step-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wellness-preview-step {
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid #edf1ed;
+  border-radius: 11px;
+  background: #fcfdfc;
+}
+
+.wellness-step-number {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf7ef;
+  color: #4e8b62;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.wellness-preview-step div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wellness-preview-step strong {
+  color: #3a5342;
+  font-size: 10px;
+}
+
+.wellness-preview-step small {
+  color: #8c9a90;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.wellness-preview-step time {
+  color: #78907e;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.wellness-safety-note {
+  margin: 15px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8faf5;
+  color: #849286;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.wellness-player-panel {
+  max-width: 700px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 17%, rgba(232, 247, 236, .8), transparent 37%),
+    #fff;
+}
+
+.wellness-player-meditation {
+  border-color: #dcebe2;
+  background:
+    radial-gradient(circle at 50% 26%, rgba(222, 242, 230, .72), transparent 36%),
+    linear-gradient(180deg, #fdfffd, #f7fbf8);
+}
+
+.wellness-player-workout {
+  border-color: #f0e5d8;
+  background:
+    radial-gradient(circle at 50% 26%, rgba(255, 238, 216, .68), transparent 36%),
+    linear-gradient(180deg, #fffefd, #fffbf6);
+}
+
+.wellness-player-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #6e927b;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+.wellness-player-panel h2 {
+  margin: 8px 0 16px;
+  color: #2c4435;
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.wellness-player-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9efe9;
+}
+
+.wellness-player-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #83bf94, #4e956c);
+  transition: width .35s ease;
+}
+
+.wellness-player-step-count {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #8da095;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.wellness-guided-visual {
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 9px auto;
+}
+
+.wellness-guided-visual > small {
+  color: #93a097;
+  font-size: 9px;
+}
+
+.wellness-breathing-orb {
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(102, 165, 123, .34);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 29%, #fff 0%, #dff4e5 49%, #bfe1cb 100%);
+  color: #558568;
+  box-shadow: 0 0 0 13px rgba(149, 203, 163, .12), 0 0 44px rgba(117, 183, 137, .24);
+  animation: wellness-breathe 7s ease-in-out infinite;
+}
+
+.wellness-breathing-orb span {
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.wellness-workout-character {
+  font-size: 67px;
+  filter: drop-shadow(0 9px 8px rgba(150, 111, 66, .16));
+  animation: wellness-workout-bounce 1.5s ease-in-out infinite;
+}
+
+.wellness-current-step {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.wellness-current-step > span {
+  color: #83a08c;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.wellness-current-step h3 {
+  margin: 7px 0;
+  color: #2e4938;
+  font-size: 21px;
+  font-weight: 850;
+}
+
+.wellness-current-step p {
+  margin: 0;
+  color: #75887c;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.wellness-countdown {
+  margin: 19px 0 14px;
+  color: #3b6950;
+  font-size: clamp(38px, 6vw, 51px);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1.8px;
+}
+
+.wellness-player-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.wellness-player-controls .wellness-primary-button {
+  min-width: 125px;
+}
+
+.wellness-player-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #e9efea;
+}
+
+.wellness-voice-toggle,
+.wellness-text-button {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #84958a;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.wellness-voice-toggle.enabled {
+  background: #eaf6ed;
+  color: #42825a;
+}
+
+.wellness-text-button {
+  color: #ad7468;
+}
+
+.wellness-complete-panel {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.wellness-complete-art {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 13px;
+  border-radius: 50%;
+  background: #f0f8ef;
+  font-size: 35px;
+  animation: wellness-character-float 3s ease-in-out infinite;
+}
+
+.wellness-complete-panel h2 {
+  margin: 8px 0;
+  color: #2d4b37;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.wellness-complete-panel > p {
+  max-width: 430px;
+  margin: 0 auto;
+  color: #829187;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.wellness-complete-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 20px 0;
+}
+
+.wellness-complete-stat strong {
+  color: #4a8a62;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.wellness-complete-stat span {
+  color: #95a399;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+}
+
+@keyframes wellness-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wellness-sun-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.025); }
+}
+
+@keyframes wellness-orbit {
+  from { transform: rotate(-25deg) scaleX(1.65); }
+  to { transform: rotate(335deg) scaleX(1.65); }
+}
+
+@keyframes wellness-orbit-reverse {
+  from { transform: rotate(35deg) scaleX(1.75); }
+  to { transform: rotate(-325deg) scaleX(1.75); }
+}
+
+@keyframes wellness-leaf-sway {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-4px); }
+}
+
+@keyframes wellness-character-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes wellness-moon-drift {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(6px) rotate(6deg); }
+}
+
+@keyframes wellness-twinkle {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes wellness-breathe {
+  0%, 100% { transform: scale(.90); box-shadow: 0 0 0 10px rgba(149, 203, 163, .10), 0 0 34px rgba(117, 183, 137, .17); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 19px rgba(149, 203, 163, .14), 0 0 55px rgba(117, 183, 137, .30); }
+}
+
+@keyframes wellness-workout-bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes wellness-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .wellness-hero {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .wellness-orbit-scene {
+    min-height: 125px;
+  }
+
+  .wellness-sun {
+    width: 75px;
+    height: 75px;
+  }
+
+  .wellness-orbit {
+    width: 125px;
+    height: 125px;
+  }
+
+  .wellness-orbit.orbit-two {
+    width: 100px;
+    height: 100px;
+  }
+
+  .wellness-mini-stats {
+    gap: 7px;
+  }
+
+  .wellness-mini-stats > div {
+    padding: 9px 8px;
+  }
+
+  .wellness-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .wellness-experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wellness-panel {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wellness-mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .wellness-mini-stats > div {
+    min-height: 48px;
+  }
+
+  .wellness-form-row,
+  .wellness-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wellness-choice-grid button {
+    min-height: 65px;
+  }
+
+  .wellness-panel-heading h2 {
+    font-size: 17px;
+  }
+
+  .wellness-setup-actions {
+    flex-direction: column-reverse;
+  }
+
+  .wellness-setup-actions button {
+    width: 100%;
+  }
+
+  .wellness-preview-step {
+    grid-template-columns: 27px minmax(0, 1fr);
+  }
+
+  .wellness-preview-step time {
+    grid-column: 2;
+  }
+
+  .wellness-player-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wellness-player-controls {
+    flex-direction: column;
+  }
+
+  .wellness-player-controls button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wellness-hero,
+  .wellness-sun,
+  .wellness-orbit,
+  .wellness-orbit-two,
+  .wellness-plant,
+  .meditation-person,
+  .workout-figure,
+  .meditation-moon,
+  .wellness-breathing-orb,
+  .wellness-workout-character,
+  .wellness-button-spinner {
+    animation: none !important;
+  }
+
+  .wellness-experience-card,
+  .wellness-primary-button,
+  .wellness-secondary-button {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   CAREER GROWTH STUDIO WORKSPACE CARD & THEME
+   ========================================================= */
+
+.chat-container.career-theme {
+  --workspace-accent: #7968c7;
+  --workspace-accent-soft: #f2efff;
+  --workspace-accent-border: #ded8f6;
+}
+
+.career-sidebar-link {
+  color: #d4cafa !important;
+}
+
+.career-sidebar-link:hover {
+  background: rgba(142, 120, 214, .18) !important;
+  border-color: rgba(180, 162, 238, .42) !important;
+}
+
+.career-workspace-card {
+  border-color: #ded8f6 !important;
+  background: linear-gradient(135deg, #fbfaff, #f3f0ff) !important;
+}
+
+.career-workspace-card:hover {
+  border-color: #bcb0ed !important;
+}
+
+.career-workspace-card .workspace-card-icon {
+  background: #e8e2ff !important;
+  color: #7866c5 !important;
+  font-size: 24px;
+}
+
+.career-workspace-card .workspace-card-link {
+  color: #7968c7 !important;
+}
+
+.wellness-workspace-card:hover {
+  border-color: #afd9bf !important;
+}
