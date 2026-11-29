@@ -1,0 +1,266 @@
+<div class="career-shell">
+  @if (!activeTool) {
+    <section class="career-hero">
+      <div class="career-hero-copy">
+        <div class="career-eyebrow"><span class="career-eyebrow-dot"></span> CAREER GROWTH STUDIO</div>
+        <h1>Make your next move <span>count.</span></h1>
+        <p>Build your profile, practise for top MNC roles, learn a new skill and meet your AI interview coach.</p>
+        <div class="career-hero-tags">
+          <span>✦ Beginner friendly</span><span>◷ Learn at your pace</span><span>♡ Built to help you grow</span>
+        </div>
+      </div>
+      <div class="career-mascot-scene" aria-label="Original anime-inspired career coach illustration">
+        <div class="career-spark spark-one">✦</div><div class="career-spark spark-two">✧</div><div class="career-spark spark-three">✦</div>
+        <div class="career-mascot">
+          <div class="mascot-hair-back"></div>
+          <div class="mascot-head"><span class="mascot-fringe"></span><span class="mascot-eye eye-left"></span><span class="mascot-eye eye-right"></span><span class="mascot-cheek cheek-left"></span><span class="mascot-cheek cheek-right"></span><span class="mascot-smile"></span></div>
+          <div class="mascot-neck"></div><div class="mascot-body"><span class="mascot-shirt"></span><span class="mascot-badge">✦</span></div>
+          <div class="mascot-book">✧</div>
+        </div>
+        <div class="career-mascot-caption">YOUR CAREER BUDDY</div>
+      </div>
+    </section>
+
+    <div class="career-section-heading">
+      <div><span>CHOOSE YOUR NEXT STEP</span><h2>How would you like to grow?</h2></div>
+      <small>Four tools. One brighter career journey.</small>
+    </div>
+
+    <div class="career-feature-grid">
+      <button type="button" class="career-feature-card resume-feature" (click)="openTool('resume')">
+        <span class="career-feature-art resume-art"><span class="art-document">CV</span><span class="art-pencil">✎</span><i>✦</i></span>
+        <span class="career-card-copy"><span class="career-card-kicker">START WITH YOUR STORY</span><strong>Resume Builder</strong><small>Fill a guided profile and create a clean, professional resume PDF.</small><b>Build my resume <span>→</span></b></span>
+        <span class="career-card-number">01</span>
+      </button>
+
+      <button type="button" class="career-feature-card mnc-feature" (click)="openTool('interview-prep')">
+        <span class="career-feature-art mnc-art"><span class="art-building">▥</span><span class="art-star">✦</span><i>↗</i></span>
+        <span class="career-card-copy"><span class="career-card-kicker">PRACTISE WITH PURPOSE</span><strong>MNC Interview Prep</strong><small>Train with role-based MCQs inspired by entry-level hiring patterns.</small><b>Start practice <span>→</span></b></span>
+        <span class="career-card-number">02</span>
+      </button>
+
+      <button type="button" class="career-feature-card python-feature" (click)="openTool('python-course')">
+        <span class="career-feature-art python-art"><span class="art-python">Py</span><span class="art-orbit">⌁</span><i>✧</i></span>
+        <span class="career-card-copy"><span class="career-card-kicker">LEARN. BUILD. ACHIEVE.</span><strong>Python Foundations</strong><small>Learn Python basics step by step, pass the final test and earn a certificate.</small><b>Explore course <span>→</span></b></span>
+        <span class="career-card-number">03</span>
+      </button>
+
+      <button type="button" class="career-feature-card mock-feature" (click)="openTool('mock-interview')">
+        <span class="career-feature-art mock-art"><span class="art-mic">🎙</span><span class="art-wave">〰</span><i>✦</i></span>
+        <span class="career-card-copy"><span class="career-card-kicker">YOUR AI INTERVIEWER</span><strong>Mock Interview</strong><small>Upload your resume and job description for a 10-minute voice interview.</small><b>Meet the interviewer <span>→</span></b></span>
+        <span class="career-card-number">04</span>
+      </button>
+    </div>
+
+    <div class="career-note"><span>🌱</span><p><strong>A little progress every day adds up.</strong> You can start with any tool and return to the others whenever you're ready.</p></div>
+  } @else {
+    <div class="career-workspace-topbar">
+      <button type="button" class="career-back-button" (click)="goHome()">← Career home</button>
+      <span class="career-topbar-label">CAREER GROWTH STUDIO</span>
+    </div>
+
+    @if (activeTool === 'resume') {
+      <section class="career-panel">
+        <div class="career-panel-heading">
+          <div><span class="career-panel-kicker">01 · YOUR PROFESSIONAL STORY</span><h2>Build your resume</h2><p>Complete the sections that apply to you. Work experience and internships are optional for freshers.</p></div>
+          <span class="career-panel-emoji">📄</span>
+        </div>
+
+        <div class="career-form-section">
+          <div class="career-form-section-title"><span>01</span><div><strong>Personal details</strong><small>How recruiters can reach you</small></div></div>
+          <div class="career-form-grid">
+            <label>Full name *<input [(ngModel)]="resume.fullName" name="resumeFullName" placeholder="e.g. Asha Kumar" autocomplete="name"></label>
+            <label>Email address *<input [(ngModel)]="resume.email" name="resumeEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+            <label>Phone number *<input [(ngModel)]="resume.phone" name="resumePhone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></label>
+            <label>City / Location<input [(ngModel)]="resume.city" name="resumeCity" placeholder="Chennai, India"></label>
+            <label>LinkedIn URL<input [(ngModel)]="resume.linkedin" name="resumeLinkedin" placeholder="linkedin.com/in/your-profile"></label>
+            <label>GitHub / Portfolio<input [(ngModel)]="resume.github" name="resumeGithub" placeholder="github.com/your-profile"></label>
+            <label class="career-full-field">Professional headline<input [(ngModel)]="resume.headline" name="resumeHeadline" placeholder="Entry-level Software Developer"></label>
+            <label class="career-full-field">Professional summary<textarea [(ngModel)]="resume.summary" name="resumeSummary" rows="3" placeholder="Write 2–3 sentences about your strengths, interests and career goal..."></textarea></label>
+          </div>
+        </div>
+
+        <div class="career-form-section">
+          <div class="career-form-section-title"><span>02</span><div><strong>Education</strong><small>Your college and qualification</small></div></div>
+          <div class="career-form-grid">
+            <label>Degree *<input [(ngModel)]="resume.degree" name="resumeDegree" placeholder="B.E. / B.Tech / B.Sc / BCA"></label>
+            <label>Branch / Specialisation<input [(ngModel)]="resume.branch" name="resumeBranch" placeholder="Computer Science"></label>
+            <label class="career-full-field">College / University *<input [(ngModel)]="resume.college" name="resumeCollege" placeholder="College or university name"></label>
+            <label>Graduation year<input [(ngModel)]="resume.graduationYear" name="resumeGraduation" placeholder="2026"></label>
+            <label>CGPA / Percentage<input [(ngModel)]="resume.cgpa" name="resumeCgpa" placeholder="8.2 CGPA / 82%"></label>
+          </div>
+        </div>
+
+        <div class="career-form-section">
+          <div class="career-form-section-title"><span>03</span><div><strong>Work experience</strong><small>Skip this section if you are a fresher</small></div></div>
+          <label class="career-toggle-row"><input type="checkbox" [(ngModel)]="resume.hasExperience" name="hasExperience"><span><strong>I have work experience</strong><small>Include a full-time or part-time role</small></span></label>
+          @if (resume.hasExperience) {
+            <div class="career-form-grid career-optional-fields">
+              <label>Company<input [(ngModel)]="resume.experienceCompany" name="experienceCompany" placeholder="Company name"></label>
+              <label>Job title<input [(ngModel)]="resume.experienceRole" name="experienceRole" placeholder="Software Developer"></label>
+              <label class="career-full-field">Duration<input [(ngModel)]="resume.experienceDuration" name="experienceDuration" placeholder="Jan 2025 – Present"></label>
+              <label class="career-full-field">Responsibilities & achievements<textarea [(ngModel)]="resume.experienceDetails" name="experienceDetails" rows="3" placeholder="Add 2–4 concise points. Separate each point with a new line."></textarea></label>
+            </div>
+          }
+        </div>
+
+        <div class="career-form-section">
+          <div class="career-form-section-title"><span>04</span><div><strong>Internship</strong><small>Include internships, training or industry exposure</small></div></div>
+          <label class="career-toggle-row"><input type="checkbox" [(ngModel)]="resume.hasInternship" name="hasInternship"><span><strong>I have internship experience</strong><small>This section is optional</small></span></label>
+          @if (resume.hasInternship) {
+            <div class="career-form-grid career-optional-fields">
+              <label>Organisation<input [(ngModel)]="resume.internshipCompany" name="internshipCompany" placeholder="Company / organisation"></label>
+              <label>Internship role<input [(ngModel)]="resume.internshipRole" name="internshipRole" placeholder="Web Development Intern"></label>
+              <label class="career-full-field">Duration<input [(ngModel)]="resume.internshipDuration" name="internshipDuration" placeholder="Jun 2025 – Aug 2025"></label>
+              <label class="career-full-field">Work completed<textarea [(ngModel)]="resume.internshipDetails" name="internshipDetails" rows="3" placeholder="Describe what you learned or delivered."></textarea></label>
+            </div>
+          }
+        </div>
+
+        <div class="career-form-section">
+          <div class="career-form-section-title"><span>05</span><div><strong>Skills, projects & certifications</strong><small>Show what you can do</small></div></div>
+          <div class="career-form-grid">
+            <label class="career-full-field">Technical skills<input [(ngModel)]="resume.skills" name="resumeSkills" placeholder="JavaScript, Python, SQL, Angular, HTML, CSS"></label>
+            <label class="career-full-field">Projects<textarea [(ngModel)]="resume.projects" name="resumeProjects" rows="3" placeholder="Project name – what you built and the technologies used. Separate projects with a new line."></textarea></label>
+            <label class="career-full-field">Certifications<textarea [(ngModel)]="resume.certifications" name="resumeCertifications" rows="2" placeholder="Certification name and issuing organisation. Separate entries with a new line."></textarea></label>
+          </div>
+        </div>
+
+        @if (errorMessage) { <div class="career-message error-message" role="alert">{{ errorMessage }}</div> }
+        @if (successMessage) { <div class="career-message success-message" role="status">{{ successMessage }}</div> }
+        <div class="career-action-row"><span class="career-helper-text">Your details are used in this browser to create the PDF.</span><button type="button" class="career-primary-button" (click)="generateResumePdf()">Download resume PDF <span>↓</span></button></div>
+      </section>
+    }
+
+    @if (activeTool === 'interview-prep') {
+      <section class="career-panel">
+        <div class="career-panel-heading">
+          <div><span class="career-panel-kicker">02 · CAMPUS & FRESHER PRACTICE</span><h2>Prepare for MNC interviews</h2><p>Choose a company and target role. Your AI coach will prepare ten MCQs with explanations.</p></div>
+          <span class="career-panel-emoji">🏢</span>
+        </div>
+
+        @if (!interviewQuestions.length && !mcqFinished) {
+          <div class="career-selection-card">
+            <div class="career-form-grid">
+              <label>Company<select [(ngModel)]="selectedCompany" name="selectedCompany"><option *ngFor="let company of companies" [ngValue]="company">{{ company }}</option></select></label>
+              <label>Target role<select [(ngModel)]="selectedRole" name="selectedRole"><option *ngFor="let role of roles" [ngValue]="role">{{ role }}</option></select></label>
+              <label class="career-full-field">Difficulty<select [(ngModel)]="selectedLevel" name="selectedLevel"><option value="beginner">Beginner – fresher level</option><option value="intermediate">Intermediate – stronger practice</option></select></label>
+            </div>
+            <div class="career-company-chips"><span>Practice tracks</span><b>Infosys</b><b>TCS</b><b>Wipro</b><b>CTS</b><b>LTM</b><b>Capgemini</b></div>
+            <p class="career-disclaimer">These are AI-generated practice questions inspired by common entry-level topics. They are not official, leaked or guaranteed company interview questions.</p>
+            <button type="button" class="career-primary-button" (click)="generateInterviewQuestions()" [disabled]="isGeneratingQuestions">{{ isGeneratingQuestions ? 'Creating your practice set…' : 'Generate 10 practice questions →' }}</button>
+          </div>
+        }
+
+        @if (isGeneratingQuestions) { <div class="career-loading-card"><span class="career-loader-orbit">✦</span><strong>Your question set is being prepared</strong><small>Matching questions to your company and role.</small></div> }
+
+        @if (currentMcq && !mcqFinished) {
+          <div class="career-quiz-card">
+            <div class="career-quiz-topline"><span>{{ selectedCompany }} · {{ selectedRole }}</span><b>QUESTION {{ mcqIndex + 1 }} / {{ interviewQuestions.length }}</b></div>
+            <div class="career-progress-track"><span [style.width.%]="((mcqIndex + 1) / interviewQuestions.length) * 100"></span></div>
+            <span class="career-topic-pill">{{ currentMcq.topic }}</span>
+            <h3>{{ currentMcq.question }}</h3>
+            <div class="career-mcq-options">
+              <button *ngFor="let key of answerKeys" type="button" [class.selected]="selectedMcqAnswer === key" [class.correct]="mcqAnswerChecked && currentMcq.correctAnswer === key" [class.incorrect]="mcqAnswerChecked && selectedMcqAnswer === key && currentMcq.correctAnswer !== key" [disabled]="mcqAnswerChecked" (click)="selectMcqAnswer(key)">
+                <span>{{ key }}</span>{{ currentMcq.options[key] }}
+              </button>
+            </div>
+            @if (mcqAnswerChecked) {
+              <div class="career-explanation" [class.explanation-correct]="selectedMcqAnswer === currentMcq.correctAnswer"><strong>{{ selectedMcqAnswer === currentMcq.correctAnswer ? 'Correct answer!' : 'Not quite – the correct answer is ' + currentMcq.correctAnswer }}</strong><p>{{ currentMcq.explanation }}</p></div>
+            }
+            <div class="career-action-row"><span class="career-helper-text">Score: {{ mcqScore }} / {{ mcqIndex + (mcqAnswerChecked ? 1 : 0) }}</span>@if (!mcqAnswerChecked) { <button type="button" class="career-primary-button" (click)="checkMcqAnswer()" [disabled]="!selectedMcqAnswer">Check answer</button> } @else { <button type="button" class="career-primary-button" (click)="nextMcqQuestion()">{{ mcqIndex === interviewQuestions.length - 1 ? 'View my result' : 'Next question →' }}</button> }</div>
+          </div>
+        }
+
+        @if (mcqFinished) {
+          <div class="career-result-card"><span class="career-result-icon">🏆</span><span class="career-panel-kicker">PRACTICE SESSION COMPLETE</span><h3>{{ mcqScorePercent >= 70 ? 'Excellent progress!' : 'Keep building your confidence.' }}</h3><div class="career-score-circle"><strong>{{ mcqScorePercent }}%</strong><small>{{ mcqScore }} / 10 correct</small></div><p>You completed the {{ selectedCompany }} {{ selectedRole }} practice set.</p><button type="button" class="career-primary-button" (click)="resetMcqQuiz()">Try another company or role</button></div>
+        }
+
+        @if (errorMessage) { <div class="career-message error-message" role="alert">{{ errorMessage }}</div> }
+      </section>
+    }
+
+    @if (activeTool === 'python-course') {
+      <section class="career-panel">
+        <div class="career-panel-heading">
+          <div><span class="career-panel-kicker">03 · BEGINNER LEARNING PATH</span><h2>Python Foundations</h2><p>Six short lessons take you from your first print statement to working with collections.</p></div>
+          <span class="career-panel-emoji">🐍</span>
+        </div>
+
+        <div class="python-course-progress"><div><strong>{{ completedPythonLessons.length }} of {{ pythonLessons.length }} lessons completed</strong><span>{{ pythonProgressPercent }}%</span></div><div class="career-progress-track"><span [style.width.%]="pythonProgressPercent"></span></div></div>
+        <div class="python-learner-row"><label>Certificate name<input [(ngModel)]="pythonLearnerName" name="pythonLearnerName" placeholder="Enter your full name"></label><small>This name will appear on your certificate if you pass the final test.</small></div>
+
+        @if (!pythonQuizStarted) {
+          <div class="python-learning-layout">
+            <aside class="python-lesson-list"><span class="career-panel-kicker">COURSE CONTENT</span><button *ngFor="let lesson of pythonLessons; let i = index" type="button" [class.active]="pythonLessonIndex === i" [class.done]="completedPythonLessons.includes(i)" (click)="pythonLessonIndex = i"><span>{{ completedPythonLessons.includes(i) ? '✓' : (i + 1) }}</span><span><strong>{{ lesson.title }}</strong><small>{{ lesson.subtitle }}</small></span></button></aside>
+            <article class="python-lesson-card"><span class="career-topic-pill">LESSON {{ pythonLessonIndex + 1 }} OF {{ pythonLessons.length }}</span><h3>{{ currentPythonLesson.title }}</h3><p>{{ currentPythonLesson.explanation }}</p><div class="python-code-window"><div class="python-code-title"><span>● ● ●</span><b>example.py</b><small>Python</small></div><pre><code>{{ currentPythonLesson.code }}</code></pre></div><div class="python-takeaways"><strong>Remember these points</strong><ul><li *ngFor="let item of currentPythonLesson.takeaways">{{ item }}</li></ul></div><div class="career-action-row"><span class="career-helper-text">{{ completedPythonLessons.length }} / {{ pythonLessons.length }} lessons done</span><button type="button" class="career-primary-button" (click)="markPythonLessonComplete()" [disabled]="completedPythonLessons.includes(pythonLessonIndex)">{{ pythonLessonIndex === pythonLessons.length - 1 ? 'Complete lesson' : 'Mark complete & continue →' }}</button></div></article>
+          </div>
+
+          @if (completedPythonLessons.length === pythonLessons.length) {
+            <div class="python-test-invite"><div><strong>Ready for your final test?</strong><small>10 questions · 70% required to pass · Certificate on successful completion</small></div><button type="button" class="career-primary-button" (click)="openPythonQuiz()">Start final assessment →</button></div>
+          }
+        } @else if (!pythonQuizFinished) {
+            <div class="career-quiz-card">
+              <div class="career-quiz-topline"><span>PYTHON FOUNDATIONS · FINAL TEST</span><b>QUESTION {{ pythonQuizIndex + 1 }} / {{ pythonQuiz.length }}</b></div>
+              <div class="career-progress-track"><span [style.width.%]="((pythonQuizIndex + 1) / pythonQuiz.length) * 100"></span></div>
+              <h3>{{ currentPythonQuestion.question }}</h3>
+              <div class="career-mcq-options"><button *ngFor="let option of currentPythonQuestion.options; let i = index" type="button" [class.selected]="selectedPythonAnswer === i" [class.correct]="pythonAnswerChecked && currentPythonQuestion.answer === i" [class.incorrect]="pythonAnswerChecked && selectedPythonAnswer === i && currentPythonQuestion.answer !== i" [disabled]="pythonAnswerChecked" (click)="selectPythonAnswer(i)"><span>{{ ['A','B','C','D'][i] }}</span>{{ option }}</button></div>
+              @if (pythonAnswerChecked) { <div class="career-explanation" [class.explanation-correct]="selectedPythonAnswer === currentPythonQuestion.answer"><strong>{{ selectedPythonAnswer === currentPythonQuestion.answer ? 'Correct!' : 'Review this concept' }}</strong><p>{{ currentPythonQuestion.explanation }}</p></div> }
+              <div class="career-action-row"><span class="career-helper-text">Current score: {{ pythonScore }}</span>@if (!pythonAnswerChecked) { <button type="button" class="career-primary-button" (click)="checkPythonAnswer()" [disabled]="selectedPythonAnswer === null">Check answer</button> } @else { <button type="button" class="career-primary-button" (click)="nextPythonQuestion()">{{ pythonQuizIndex === pythonQuiz.length - 1 ? 'See final result' : 'Next question →' }}</button> }</div>
+            </div>
+        }
+
+        @if (pythonQuizFinished) {
+          <div class="career-result-card"><span class="career-result-icon">{{ pythonPassed ? '🎓' : '📚' }}</span><span class="career-panel-kicker">FINAL ASSESSMENT</span><h3>{{ pythonPassed ? 'You passed Python Foundations!' : 'Good effort. Keep learning!' }}</h3><div class="career-score-circle"><strong>{{ pythonScore * 10 }}%</strong><small>{{ pythonScore }} / 10 correct</small></div><p>{{ pythonPassed ? 'You have met the 70% passing score. Your completion certificate is ready.' : 'You need 70% to pass. Review the lessons and try the test again.' }}</p><div class="career-result-actions">@if (pythonPassed) { <button type="button" class="career-primary-button" (click)="downloadPythonCertificate()">Download certificate PDF ↓</button> } @else { <button type="button" class="career-primary-button" (click)="resetPythonCourse()">Review course & retry</button> }</div></div>
+        }
+      </section>
+    }
+
+    @if (activeTool === 'mock-interview') {
+      <section class="career-panel">
+        <div class="career-panel-heading">
+          <div><span class="career-panel-kicker">04 · REALISTIC VOICE PRACTICE</span><h2>AI mock interview</h2><p>Upload a resume and job description. The interviewer will ask up to ten questions in a timed ten-minute session.</p></div>
+          <span class="career-panel-emoji">🎙️</span>
+        </div>
+
+        @if (!mockInterviewStarted && !mockEvaluation && !mockEvaluationLoading) {
+          <div class="mock-interview-setup">
+            <div class="mock-setup-intro"><span>✦</span><div><strong>Meet your personal interviewer</strong><small>Question 1 always starts with “Tell me about yourself.” The next questions adapt to your resume, role and previous answers.</small></div></div>
+            <div class="career-form-grid">
+              <label>Company (optional)<select [(ngModel)]="mockCompany" name="mockCompany"><option>General practice</option><option>Infosys</option><option>TCS</option><option>Wipro</option><option>Cognizant (CTS)</option><option>LTIMindtree (LTM)</option><option>Capgemini</option></select></label>
+              <label>Target role<input [(ngModel)]="mockRole" name="mockRole" placeholder="Software Developer"></label>
+              <label class="career-full-field">Upload resume (PDF or TXT, max 5 MB)<input class="career-file-input" type="file" accept=".pdf,.txt,application/pdf,text/plain" (change)="onMockResumeSelected($event)"><small class="career-input-hint">The resume is read to tailor your interview. It is not saved in the app database.</small></label>
+              <label class="career-full-field">Job description *<textarea [(ngModel)]="mockJobDescription" name="mockJobDescription" rows="6" placeholder="Paste the job description, key responsibilities and required skills here..."></textarea></label>
+            </div>
+            @if (mockResumeFile) { <div class="career-file-chip">📎 {{ mockResumeFile.name }} <span>{{ (mockResumeFile.size / 1024).toFixed(0) }} KB</span></div> }
+            <div class="career-privacy-note"><span>🔒</span><p>Your resume text and job description are sent to Groq AI to generate interview questions and feedback. The route processes them in memory and does not save them to MongoDB.</p></div>
+            <label class="mock-consent-row"><input type="checkbox" [(ngModel)]="mockPrivacyConsent" name="mockPrivacyConsent"><span>I understand and consent to sending my resume text and job description to Groq for this interview.</span></label>
+            <button type="button" class="career-primary-button" (click)="beginMockInterview()" [disabled]="mockInterviewLoading || !mockPrivacyConsent">{{ mockInterviewLoading ? 'Preparing your interview…' : 'Start 10-minute mock interview →' }}</button>
+          </div>
+        }
+
+        @if (mockInterviewStarted) {
+          <div class="mock-session-card">
+            <div class="mock-session-topline"><span><i></i> LIVE INTERVIEW</span><strong [class.timer-warning]="mockSecondsRemaining <= 60">{{ mockTimeDisplay }}</strong></div>
+            <div class="career-progress-track"><span [style.width.%]="(mockQuestionNumber / 10) * 100"></span></div>
+            <div class="mock-question-label">QUESTION {{ mockQuestionNumber }} OF 10 <span>{{ mockHistory.length }} answers submitted</span></div>
+            <div class="mock-interviewer-row"><div class="mock-interviewer-avatar">✦</div><div><strong>Your AI interviewer</strong><small>{{ mockCompany }} · {{ mockRole }}</small></div><button type="button" class="mock-repeat-button" (click)="speakMockQuestion()">🔊 Repeat question</button></div>
+            <div class="mock-question-bubble"><span>INTERVIEWER ASKS</span><h3>{{ mockQuestion }}</h3></div>
+            <label class="mock-answer-label">YOUR ANSWER<textarea [(ngModel)]="mockAnswer" name="mockAnswer" rows="5" placeholder="Speak your answer using the microphone, or type it here..."></textarea></label>
+            <div class="mock-voice-actions"><button type="button" class="mock-mic-button" [class.listening]="isListening" (click)="isListening ? stopListening() : startListening()">{{ isListening ? '■ Stop listening' : '🎙 Start speaking' }}</button><small>{{ isListening ? 'Listening… speak clearly and naturally.' : 'Microphone input uses your browser speech-recognition support. Typing is always available.' }}</small></div>
+            <div class="career-action-row"><span class="career-helper-text">Aim for a clear, structured answer.</span><button type="button" class="career-primary-button" (click)="submitMockAnswer()" [disabled]="mockInterviewLoading || !mockAnswer.trim()">{{ mockInterviewLoading ? 'Preparing next question…' : mockHistory.length === 9 ? 'Submit final answer' : 'Submit answer →' }}</button></div>
+            <button type="button" class="career-text-button" (click)="finishMockInterview(true)" [disabled]="mockEvaluationLoading">Finish interview and get feedback</button>
+          </div>
+        }
+
+        @if (mockEvaluationLoading) { <div class="career-loading-card"><span class="career-loader-orbit">✦</span><strong>Your interview report is being prepared</strong><small>Reviewing your answers against the role and job description.</small></div> }
+
+        @if (mockEvaluation) {
+          <div class="career-result-card mock-report-card"><span class="career-result-icon">🏅</span><span class="career-panel-kicker">YOUR MOCK INTERVIEW REPORT</span><h3>Interview feedback</h3><div class="career-score-circle"><strong>{{ mockEvaluation.overallScore }}</strong><small>out of 100</small></div><div class="mock-report-recommendation">{{ mockEvaluation.recommendation }}</div><div class="mock-report-section"><strong>What went well</strong><ul><li *ngFor="let item of mockEvaluation.strengths">{{ item }}</li></ul></div><div class="mock-report-section"><strong>Opportunities to improve</strong><ul><li *ngFor="let item of mockEvaluation.improvements">{{ item }}</li></ul></div><div class="mock-report-section"><strong>Technical feedback</strong><p>{{ mockEvaluation.technicalFeedback }}</p></div><div class="mock-report-section"><strong>Communication feedback</strong><p>{{ mockEvaluation.communicationFeedback }}</p></div><button type="button" class="career-primary-button" (click)="restartMockInterview()">Start another mock interview</button></div>
+        }
+
+        @if (errorMessage) { <div class="career-message error-message" role="alert">{{ errorMessage }}</div> }
+      </section>
+    }
+  }
+</div>

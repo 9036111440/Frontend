@@ -1,0 +1,143 @@
+<div class="music-academy">
+  @if (view === 'home') {
+    <div class="academy-topbar">
+      <button type="button" class="academy-back" (click)="backToWorkspaces.emit()">← Workspaces</button>
+      <span class="academy-pill">✦ AI MUSIC ACADEMY</span>
+    </div>
+
+    <section class="academy-hero">
+      <div class="hero-copy">
+        <span class="academy-kicker">LISTEN · LEARN · PLAY · GROW</span>
+        <h1>Your music journey<br><em>starts here.</em></h1>
+        <p>Learn piano with an interactive keyboard, or train your voice with Sa Re Ga Ma Pa Dha Ni Sa and a friendly AI music tutor.</p>
+        <div class="hero-benefits">
+          <span>♪ Learn at your pace</span>
+          <span>✦ Beginner friendly</span>
+          <span>♡ Practice every day</span>
+        </div>
+      </div>
+      <div class="anime-music-coach" aria-label="Illustrated anime music tutor">
+        <div class="coach-spark spark-one">✦</div>
+        <div class="coach-spark spark-two">♫</div>
+        <div class="coach-headphones">♫</div>
+        <div class="coach-hair"></div>
+        <div class="coach-face"><span class="coach-eye left"></span><span class="coach-eye right"></span><span class="coach-blush left"></span><span class="coach-blush right"></span><span class="coach-smile"></span></div>
+        <div class="coach-body"><span>♪</span></div>
+        <div class="coach-caption"><strong>Mika</strong><small>your music buddy</small></div>
+      </div>
+      <div class="hero-note note-one">♪</div><div class="hero-note note-two">♫</div>
+    </section>
+
+    <div class="academy-section-heading">
+      <div><span>CHOOSE YOUR CLASS</span><h2>What would you like to learn?</h2></div>
+      <small>Two paths. One beautiful hobby.</small>
+    </div>
+
+    <div class="academy-course-grid">
+      <button type="button" class="academy-course-card piano-course" (click)="openPiano()">
+        <span class="course-art piano-art"><span class="floating-note">♪</span><span class="mini-keyboard"><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></span><span class="art-label">PIANO LAB</span></span>
+        <span class="course-body"><span class="course-kicker">PLAY YOUR FIRST NOTES</span><strong>Piano &amp; Keyboard</strong><small>Explore a clickable keyboard, hear each note and practise simple original melodies.</small><span class="course-tags"><i>Virtual piano</i><i>Guided lessons</i><i>Mouse friendly</i></span><b class="course-action">Enter piano class <span>→</span></b></span>
+      </button>
+
+      <button type="button" class="academy-course-card singing-course" (click)="openSinging()">
+        <span class="course-art singing-art"><span class="singing-orb orb-a"></span><span class="singing-orb orb-b"></span><span class="singing-mic">🎤</span><span class="sargam-cloud">सा रे ग म</span><span class="art-label">VOICE STUDIO</span></span>
+        <span class="course-body"><span class="course-kicker">FIND YOUR SA</span><strong>Singing &amp; Sargam</strong><small>Learn Sa Re Ga Ma Pa Dha Ni Sa and use your microphone to check pitch matching.</small><span class="course-tags"><i>Sargam basics</i><i>Live pitch meter</i><i>AI feedback</i></span><b class="course-action">Enter singing class <span>→</span></b></span>
+      </button>
+    </div>
+
+    <section class="academy-how"><div class="how-icon">✧</div><div><strong>Your AI music tutor is cheering for you.</strong><p>Ask for a lesson, practise a little each day, and build confidence one note at a time.</p></div><div class="how-sticker">YOU'VE GOT THIS!</div></section>
+    <p class="academy-footnote">The piano uses your browser's audio engine. Singing pitch analysis happens locally on your device; only practice statistics are sent to the AI tutor for feedback.</p>
+  }
+
+  @if (view === 'piano') {
+    <div class="academy-topbar">
+      <button type="button" class="academy-back" (click)="goHome()">← Music Academy</button>
+      <span class="academy-pill piano-pill">♩ PIANO &amp; KEYBOARD</span>
+    </div>
+    <div class="class-heading piano-heading"><div><span class="academy-kicker">PIANO LAB · LEVEL 01</span><h1>Let's play some notes!</h1><p>Click any key to hear it. Start a guided exercise and follow the highlighted note.</p></div><div class="class-mascot piano-mascot">🎹<span>♪</span></div></div>
+
+    <div class="piano-layout">
+      <section class="music-panel piano-main-panel">
+        <div class="panel-title-row"><div><span class="panel-kicker">VIRTUAL KEYBOARD</span><h2>Your practice piano</h2></div><span class="sound-chip">♫ SOUND ON</span></div>
+        <div class="piano-status"><span class="sound-dot"></span>{{ pianoStatus }}</div>
+        <div class="piano-keyboard-wrap">
+          <div class="piano-keyboard" aria-label="Two octave piano keyboard">
+            @for (key of pianoWhiteKeys; track key.midi) {
+              <button type="button" class="piano-white-key" [class.key-active]="activePianoMidi === key.midi" [class.key-target]="pianoPracticeActive && nextPracticeMidi === key.midi" (click)="onPianoKeyClick(key)" [attr.aria-label]="'Play ' + key.note"><span>{{ key.note }}</span></button>
+            }
+            @for (key of pianoBlackKeys; track key.midi) {
+              <button type="button" class="piano-black-key" [style.left.%]="key.leftPercent" [class.key-active]="activePianoMidi === key.midi" [class.key-target]="pianoPracticeActive && nextPracticeMidi === key.midi" (click)="onPianoKeyClick(key)" [attr.aria-label]="'Play ' + key.note"><span>{{ key.note }}</span></button>
+            }
+          </div>
+          <div class="keyboard-caption"><span>C4</span><span>Two octaves · C4 to B5</span><span>B5</span></div>
+        </div>
+        <div class="piano-actions"><button type="button" class="music-primary-button" (click)="playPianoSequence()">▶ Hear this exercise</button><button type="button" class="music-secondary-button" (click)="resetPianoPractice()">Reset practice</button></div>
+      </section>
+
+      <aside class="music-panel piano-guide-panel">
+        <span class="panel-kicker">YOUR FIRST STEPS</span><h2>Pick a mini lesson</h2>
+        <div class="exercise-list">
+          @for (exercise of pianoExercises; track exercise.id; let i = $index) {
+            <button type="button" class="exercise-option" [class.selected]="pianoExerciseIndex === i" (click)="selectPianoExercise(i)"><span class="exercise-number">0{{ i + 1 }}</span><span><strong>{{ exercise.title }}</strong><small>{{ exercise.description }}</small></span><span class="exercise-arrow">›</span></button>
+          }
+        </div>
+        <div class="practice-next"><span class="panel-kicker">YOUR NEXT NOTE</span><strong>{{ pianoPracticeActive ? nextPracticeNoteName : 'Ready when you are' }}</strong><small>{{ pianoPracticeActive ? 'Play the highlighted key on the keyboard.' : 'Press start, then click the notes in order.' }}</small><button type="button" class="music-primary-button full-button" (click)="startPianoPractice()">Start guided practice <span>→</span></button></div>
+        @if (pianoPracticeMessage) { <p class="practice-message" role="status">{{ pianoPracticeMessage }}</p> }
+        @if (pianoPracticeActive) { <div class="practice-progress"><span [style.width.%]="pianoPracticePercent"></span></div><small class="progress-caption">{{ pianoPracticeIndex }} of {{ activeExercise.notes.length }} notes</small> }
+      </aside>
+    </div>
+
+    <section class="music-panel ai-lesson-panel">
+      <div class="ai-lesson-copy"><span class="panel-kicker">YOUR PERSONAL MUSIC TEACHER</span><h2>Want a lesson made for you?</h2><p>Ask the AI tutor to create a beginner-friendly piano lesson with simple explanations and practice ideas.</p></div>
+      <div class="ai-lesson-controls"><label>Level<select [(ngModel)]="lessonLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option></select></label><button type="button" class="music-primary-button" (click)="requestAiLesson('piano')" [disabled]="lessonLoadingInstrument !== null">{{ lessonLoadingInstrument === 'piano' ? 'Creating lesson…' : '✦ Ask AI tutor' }}</button></div>
+      @if (lessonError) { <p class="music-error" role="alert">{{ lessonError }}</p> }
+      @if (aiLesson) { <div class="ai-generated-lesson"><h3>{{ aiLesson.title }}</h3><p>{{ aiLesson.introduction }}</p><ol>@for (step of aiLesson.steps; track $index) { <li><strong>{{ step.title }}</strong><span>{{ step.instruction }}</span><small>Try this: {{ step.practice }}</small></li> }</ol></div> }
+    </section>
+  }
+
+  @if (view === 'singing') {
+    <div class="academy-topbar">
+      <button type="button" class="academy-back" (click)="goHome()">← Music Academy</button>
+      <span class="academy-pill singing-pill">♫ SINGING &amp; SARGAM</span>
+    </div>
+    <div class="class-heading singing-heading"><div><span class="academy-kicker">VOICE STUDIO · LEVEL 01</span><h1>Find your voice. Find your Sa.</h1><p>Start with the basic swaras, hear a reference note and sing it back in a comfortable range.</p></div><div class="class-mascot singing-mascot">🎤<span>♫</span></div></div>
+
+    <div class="singing-layout">
+      <section class="music-panel sargam-panel">
+        <div class="panel-title-row"><div><span class="panel-kicker">YOUR SARGAM SCALE</span><h2>Sa Re Ga Ma Pa Dha Ni Sa</h2></div><div class="singing-scale-selects"><label class="tonic-select">Starting Sa<select [(ngModel)]="selectedTonic" (ngModelChange)="resetSingingStats()">@for (tonic of tonicOptions; track tonic.label) { <option [value]="tonic.label">{{ tonic.label }}</option> }</select></label><label class="tonic-select">Comfortable octave<select [(ngModel)]="selectedOctave" (ngModelChange)="resetSingingStats()"><option [ngValue]="3">Low (3)</option><option [ngValue]="4">Middle (4)</option><option [ngValue]="5">High (5)</option></select></label></div></div>
+        <p class="singing-explainer">Choose a comfortable starting note. This beginner exercise uses the basic shuddha swaras mapped to a major-scale pattern.</p>
+        <div class="swara-grid">
+          @for (swara of swaraNotes; track swara.swara; let i = $index) {
+            <button type="button" class="swara-tile" [class.swara-selected]="selectedSwaraIndex === i" [class.swara-octave]="i === 7" (click)="selectSwara(i)"><strong>{{ swara.swara }}</strong><span>{{ swara.note }}</span><small>{{ i === 7 ? 'Higher Sa' : 'Swar' }}</small></button>
+          }
+        </div>
+        <div class="sargam-current"><div><span class="panel-kicker">SING THIS NOTE</span><strong>{{ currentSwara.swara }}</strong><small>{{ currentSwara.note }} · {{ currentSwara.frequency | number:'1.0-1' }} Hz</small></div><button type="button" class="music-secondary-button" (click)="playCurrentReference()">▶ Hear reference</button><button type="button" class="music-secondary-button" (click)="nextSwara()">Next swara →</button></div>
+      </section>
+
+      <section class="music-panel tuner-panel">
+        <div class="panel-title-row"><div><span class="panel-kicker">LIVE PITCH LISTENER</span><h2>Sing into your microphone</h2></div><span class="mic-live-tag" [class.listening]="isListening">{{ isListening ? '● LISTENING' : '○ READY' }}</span></div>
+        <div class="pitch-orb" [class.pitch-good]="pitchMatched" [class.pitch-listening]="isListening"><span class="pitch-orb-note">{{ detectedNote }}</span><small>{{ detectedFrequency ? (detectedFrequency | number:'1.0-1') + ' Hz' : 'Waiting for a note' }}</small><div class="pitch-orb-ring"></div></div>
+        <div class="pitch-meter"><div class="meter-labels"><span>LOW</span><span>IN TUNE</span><span>HIGH</span></div><div class="meter-track"><span class="meter-center"></span><i [style.left.%]="pitchMeterPosition" [class.meter-in-tune]="pitchMatched"></i></div><small>{{ centsOff === null ? 'Sing the selected swara to see pitch feedback.' : (centsOff > 0 ? '+' : '') + centsOff + ' cents from your target' }}</small></div>
+        <div class="tuner-actions"><button type="button" class="music-primary-button" [class.listening-button]="isListening" (click)="toggleSingingPractice()" [disabled]="isGettingFeedback">{{ isListening ? '■ Stop & get AI feedback' : '🎙 Start singing practice' }}</button><button type="button" class="music-secondary-button" (click)="resetSingingStats()" [disabled]="isListening">Reset</button></div>
+        @if (singingError) { <p class="music-error" role="alert">{{ singingError }}</p> }
+        @if (isListening) { <p class="mic-privacy">Your microphone is analysed in this browser. Raw audio is not uploaded.</p> }
+        @if (pitchSamples > 0) { <div class="singing-session-stats"><span><strong>{{ singingAccuracy }}%</strong><small>pitch samples in tune</small></span><span><strong>{{ pitchSamples }}</strong><small>notes detected</small></span></div> }
+      </section>
+    </div>
+
+    <section class="music-panel sargam-practice-panel">
+      <div><span class="panel-kicker">A SIMPLE DAILY ROUTINE</span><h2>Practise one swara at a time</h2><p>1. Hear the reference note. 2. Sing the same note gently. 3. Move to the next swara when you feel ready. Avoid straining your voice.</p></div>
+      <div class="routine-swaras"><span>Sa</span><b>→</b><span>Re</span><b>→</b><span>Ga</span><b>→</b><span>Ma</span><b>→</b><span>Pa</span><b>→</b><span>Dha</span><b>→</b><span>Ni</span><b>→</b><span>Sa’</span></div>
+    </section>
+
+    <section class="music-panel ai-lesson-panel">
+      <div class="ai-lesson-copy"><span class="panel-kicker">YOUR PERSONAL VOCAL TEACHER</span><h2>Get a guided singing lesson</h2><p>Ask AI for a beginner lesson that explains swaras, comfortable practice and a short daily routine.</p></div>
+      <div class="ai-lesson-controls"><label>Level<select [(ngModel)]="lessonLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option></select></label><button type="button" class="music-primary-button" (click)="requestAiLesson('singing')" [disabled]="lessonLoadingInstrument !== null">{{ lessonLoadingInstrument === 'singing' ? 'Creating lesson…' : '✦ Ask AI tutor' }}</button></div>
+      @if (lessonError) { <p class="music-error" role="alert">{{ lessonError }}</p> }
+      @if (aiLesson) { <div class="ai-generated-lesson"><h3>{{ aiLesson.title }}</h3><p>{{ aiLesson.introduction }}</p><ol>@for (step of aiLesson.steps; track $index) { <li><strong>{{ step.title }}</strong><span>{{ step.instruction }}</span><small>Try this: {{ step.practice }}</small></li> }</ol></div> }
+      @if (singingFeedback) { <div class="ai-generated-lesson feedback-lesson"><h3>{{ singingFeedback.headline }}</h3><p>{{ singingFeedback.accuracySummary }}</p><div><strong>What went well</strong><span>{{ singingFeedback.whatWentWell }}</span></div><div><strong>Try next</strong><span>{{ singingFeedback.improveNext }}</span></div><div><strong>Your next exercise</strong><span>{{ singingFeedback.nextExercise }}</span></div></div> }
+      @if (isGettingFeedback) { <p class="ai-thinking">✦ Your AI tutor is listening to your practice summary…</p> }
+    </section>
+    <p class="academy-footnote">Pitch matching is an introductory practice aid, not a full assessment of singing technique, rhythm, breath support or vocal health. Stop if your voice feels strained.</p>
+  }
+</div>

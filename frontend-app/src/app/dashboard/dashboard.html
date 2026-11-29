@@ -1,4 +1,4 @@
-<div class="chat-container" [class.sidebar-open]="isSidebarOpen" [class.study-theme]="workspaceMode === 'study'" [class.music-theme]="workspaceMode === 'music'">
+<div class="chat-container" [class.sidebar-open]="isSidebarOpen" [class.study-theme]="workspaceMode === 'study'" [class.music-theme]="workspaceMode === 'music'" [class.career-theme]="workspaceMode === 'career'">
 
   <!-- =====================================================
        SIDEBAR
@@ -69,6 +69,12 @@
         </button>
         <button type="button" class="sidebar-workspace-link music-sidebar-link" (click)="selectWorkspace('music')">
           <span nz-icon nzType="customer-service"></span> Music
+        </button>
+        <button type="button" class="sidebar-workspace-link career-sidebar-link" (click)="selectWorkspace('career')">
+          <span aria-hidden="true">✦</span> Career
+        </button>
+        <button type="button" class="sidebar-workspace-link wellness-sidebar-link" (click)="selectWorkspace('wellness')">
+          <span aria-hidden="true">🌿</span> Mind &amp; Body
         </button>
       </div>
 
@@ -554,7 +560,13 @@
     📚 Study workspace
   }
   @else if (workspaceMode === 'music') {
-    🎵 Music workspace
+    🎵 Music Academy
+  }
+  @else if (workspaceMode === 'career') {
+    ✦ Career Growth Studio
+  }
+  @else if (workspaceMode === 'wellness') {
+    🌿 Mind &amp; Body Studio
   }
   @else if (workspaceMode === 'home') {
     Choose a workspace
@@ -738,8 +750,8 @@
                 <span class="workspace-card-icon"><span nz-icon nzType="customer-service"></span></span>
                 <span class="workspace-card-copy">
                   <strong>Music</strong>
-                  <small>Discover genres, explore music and get playlist ideas.</small>
-                  <span class="workspace-card-link">Explore music <span nz-icon nzType="arrow-right"></span></span>
+                  <small>Learn piano and keyboard, practise Sa Re Ga Ma, and get AI music coaching.</small>
+                  <span class="workspace-card-link">Start learning music <span nz-icon nzType="arrow-right"></span></span>
                 </span>
               </button>
 
@@ -749,6 +761,24 @@
                   <strong>General chat</strong>
                   <small>Ask questions, analyse PDFs and images, or brainstorm ideas.</small>
                   <span class="workspace-card-link">Start chatting <span nz-icon nzType="arrow-right"></span></span>
+                </span>
+              </button>
+
+              <button type="button" class="workspace-card career-workspace-card" (click)="selectWorkspace('career')">
+                <span class="workspace-card-icon"><span aria-hidden="true">✦</span></span>
+                <span class="workspace-card-copy">
+                  <strong>Career</strong>
+                  <small>Build your resume, prepare for MNC interviews, learn Python and practise with an AI interviewer.</small>
+                  <span class="workspace-card-link">Grow my career <span nz-icon nzType="arrow-right"></span></span>
+                </span>
+              </button>
+
+              <button type="button" class="workspace-card wellness-workspace-card" (click)="selectWorkspace('wellness')">
+                <span class="workspace-card-icon"><span aria-hidden="true">🌿</span></span>
+                <span class="workspace-card-copy">
+                  <strong>Mind &amp; Body</strong>
+                  <small>Choose guided meditation or a beginner-friendly workout.</small>
+                  <span class="workspace-card-link">Find your balance <span nz-icon nzType="arrow-right"></span></span>
                 </span>
               </button>
 
@@ -1032,24 +1062,245 @@
 
           }
 
+          @else if (workspaceMode === 'career') {
+
+            <app-career-workspace></app-career-workspace>
+
+          }
+
+          @else if (workspaceMode === 'wellness') {
+
+            <div class="workspace-heading-row wellness-heading-row">
+              <button type="button" class="workspace-back-button" (click)="selectWorkspace('home')">
+                <span nz-icon nzType="arrow-left"></span> Workspaces
+              </button>
+              <span class="workspace-mode-pill wellness-pill"><span aria-hidden="true">🌿</span> WELLNESS MODE</span>
+            </div>
+
+            <section class="wellness-hero">
+              <div class="wellness-hero-copy">
+                <span class="wellness-eyebrow">YOUR PERSONAL AI WELLNESS COMPANION</span>
+                <h1>Mind &amp; Body Studio</h1>
+                <p>Pause the noise. Move with intention. Make a little time for yourself today.</p>
+                <div class="wellness-hero-tags">
+                  <span>✦ Guided by AI</span>
+                  <span>◷ 15 · 30 · 45 min</span>
+                  <span>♡ Your pace, your space</span>
+                </div>
+              </div>
+              <div class="wellness-orbit-scene" aria-hidden="true">
+                <div class="wellness-orbit orbit-one"></div>
+                <div class="wellness-orbit orbit-two"></div>
+                <div class="wellness-sun"></div>
+                <div class="wellness-plant plant-left">🌱</div>
+                <div class="wellness-plant plant-right">🍃</div>
+                <div class="wellness-scene-caption">BREATHE · MOVE · RESET</div>
+              </div>
+            </section>
+
+            <div class="wellness-mini-stats">
+              <div><span class="wellness-stat-icon">✨</span><strong>{{ wellnessTodaySessions }}</strong><small>Sessions today</small></div>
+              <div><span class="wellness-stat-icon">⏱</span><strong>{{ wellnessTodayMinutes }} min</strong><small>Time for yourself</small></div>
+              <div><span class="wellness-stat-icon">🌼</span><strong>One step</strong><small>is still progress</small></div>
+            </div>
+
+            @if (!activeWellnessTool) {
+              <div class="wellness-section-heading">
+                <div><span>CHOOSE YOUR EXPERIENCE</span><h2>What do you need right now?</h2></div>
+                <small>There is no perfect way to begin.</small>
+              </div>
+
+              <div class="wellness-experience-grid">
+                <button type="button" class="wellness-experience-card meditation-card" (click)="openWellnessTool('meditation')">
+                  <span class="wellness-card-art meditation-art" aria-hidden="true">
+                    <span class="meditation-moon">☾</span><span class="meditation-person">🧘</span><span class="meditation-stars">✦　✧　·</span>
+                  </span>
+                  <span class="wellness-card-content">
+                    <span class="wellness-card-kicker">FIND YOUR CALM</span>
+                    <strong>Meditation</strong>
+                    <small>Slow down with guided breathing, mindful pauses and gentle focus.</small>
+                    <span class="wellness-card-bottom"><span>15 · 30 · 45 min</span><b>Start session <span>→</span></b></span>
+                  </span>
+                </button>
+
+                <button type="button" class="wellness-experience-card workout-card" (click)="openWellnessTool('workout')">
+                  <span class="wellness-card-art workout-art" aria-hidden="true">
+                    <span class="workout-spark spark-a">✦</span><span class="workout-figure">🏃</span><span class="workout-spark spark-b">✧</span>
+                  </span>
+                  <span class="wellness-card-content">
+                    <span class="wellness-card-kicker">GET YOUR ENERGY FLOWING</span>
+                    <strong>Workout</strong>
+                    <small>Follow an AI-built bodyweight session with warm-up, movement and cooldown.</small>
+                    <span class="wellness-card-bottom"><span>15 · 30 · 45 min</span><b>Start session <span>→</span></b></span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="wellness-gentle-reminder">
+                <span>☀</span>
+                <p><strong>A gentle reminder</strong> — choose a session that feels comfortable. You can pause or stop whenever you need.</p>
+              </div>
+            }
+
+            @if (activeWellnessTool && !wellnessPlan && !wellnessSessionStarted) {
+              <section id="active-wellness-panel" class="wellness-panel wellness-setup-panel">
+                <div class="wellness-panel-heading">
+                  <div>
+                    <span class="wellness-panel-kicker">PERSONALISE YOUR SESSION</span>
+                    <h2>{{ activeWellnessTool === 'meditation' ? 'Create your calm space' : 'Build your movement session' }}</h2>
+                    <p>{{ activeWellnessTool === 'meditation' ? 'Let your AI guide shape a quiet session around the way you feel.' : 'Get a time-based routine that matches your pace and energy.' }}</p>
+                  </div>
+                  <button type="button" class="wellness-close-button" (click)="closeWellnessTool()" aria-label="Close wellness setup">×</button>
+                </div>
+
+                <div class="wellness-field-group">
+                  <label>HOW MUCH TIME DO YOU HAVE?</label>
+                  <div class="wellness-duration-options">
+                    @for (duration of wellnessDurations; track duration) {
+                      <button type="button" [class.selected]="wellnessDuration === duration" (click)="setWellnessDuration(duration)">
+                        <strong>{{ duration }}</strong><small>MIN</small>
+                      </button>
+                    }
+                  </div>
+                </div>
+
+                @if (activeWellnessTool === 'meditation') {
+                  <div class="wellness-field-group">
+                    <label>WHAT WOULD YOU LIKE TO FOCUS ON?</label>
+                    <div class="wellness-choice-grid">
+                      <button type="button" [class.selected]="wellnessFocus === 'stress reset'" (click)="wellnessFocus = 'stress reset'"><span>🌊</span><strong>Stress reset</strong><small>Settle a busy mind</small></button>
+                      <button type="button" [class.selected]="wellnessFocus === 'focus and clarity'" (click)="wellnessFocus = 'focus and clarity'"><span>☀️</span><strong>Focus</strong><small>Feel present and clear</small></button>
+                      <button type="button" [class.selected]="wellnessFocus === 'sleep wind-down'" (click)="wellnessFocus = 'sleep wind-down'"><span>🌙</span><strong>Wind down</strong><small>Ease into rest</small></button>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="wellness-form-row">
+                    <div class="wellness-field-group">
+                      <label>YOUR EXPERIENCE</label>
+                      <select [(ngModel)]="wellnessFitnessLevel">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                      </select>
+                    </div>
+                    <div class="wellness-field-group">
+                      <label>WORKOUT STYLE</label>
+                      <select [(ngModel)]="wellnessFocus">
+                        <option value="low-impact full body">Low-impact full body</option>
+                        <option value="mobility and flexibility">Mobility &amp; flexibility</option>
+                        <option value="bodyweight strength">Bodyweight strength</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="wellness-privacy-note">No equipment is needed. The AI will create a general bodyweight routine with warm-up and cooldown. Stop if you feel pain, dizziness or unusual discomfort.</p>
+                }
+
+                @if (wellnessError) {
+                  <div class="wellness-error-message" role="alert">{{ wellnessError }}</div>
+                }
+
+                <div class="wellness-setup-actions">
+                  <button type="button" class="wellness-secondary-button" (click)="closeWellnessTool()">Back</button>
+                  <button type="button" class="wellness-primary-button" (click)="generateWellnessPlan()" [disabled]="wellnessLoading">
+                    @if (wellnessLoading) { <span class="wellness-button-spinner"></span> Creating your session... }
+                    @else { <span>✦</span> Create my AI session <span>→</span> }
+                  </button>
+                </div>
+                <small class="wellness-ai-note">AI-generated guidance is general information, not medical advice.</small>
+              </section>
+            }
+
+            @if (wellnessPlan && !wellnessSessionStarted && !wellnessSessionComplete) {
+              <section id="active-wellness-panel" class="wellness-panel wellness-plan-panel">
+                <div class="wellness-panel-heading">
+                  <div>
+                    <span class="wellness-panel-kicker">YOUR SESSION IS READY · {{ wellnessDuration }} MINUTES</span>
+                    <h2>{{ wellnessPlan.title }}</h2>
+                    <p>{{ wellnessPlan.introduction }}</p>
+                  </div>
+                  <button type="button" class="wellness-close-button" (click)="closeWellnessTool()" aria-label="Close session plan">×</button>
+                </div>
+                <div class="wellness-plan-meta"><span>✦ AI-personalised</span><span>◷ {{ wellnessDuration }} min</span><span>{{ activeWellnessTool === 'meditation' ? '🌿 Mindfulness' : '⚡ Bodyweight' }}</span></div>
+                <div class="wellness-step-preview">
+                  @for (step of wellnessPlan.steps; track $index) {
+                    <div class="wellness-preview-step">
+                      <span class="wellness-step-number">{{ $index + 1 }}</span>
+                      <div><strong>{{ step.title }}</strong><small>{{ step.description }}</small></div>
+                      <time>{{ formatWellnessDuration(step.durationSeconds) }}</time>
+                    </div>
+                  }
+                </div>
+                <p class="wellness-safety-note">ℹ {{ wellnessPlan.safetyNote }}</p>
+                <div class="wellness-setup-actions">
+                  <button type="button" class="wellness-secondary-button" (click)="regenerateWellnessPlan()">Adjust session</button>
+                  <button type="button" class="wellness-primary-button" (click)="startWellnessSession()">Begin session <span>→</span></button>
+                </div>
+              </section>
+            }
+
+            @if (wellnessPlan && wellnessSessionStarted && !wellnessSessionComplete) {
+              <section id="active-wellness-panel" class="wellness-panel wellness-player-panel" [class.wellness-player-meditation]="activeWellnessTool === 'meditation'" [class.wellness-player-workout]="activeWellnessTool === 'workout'">
+                <div class="wellness-player-topline">
+                  <span>{{ activeWellnessTool === 'meditation' ? '🌿 MINDFUL MOMENT' : '⚡ MOVEMENT SESSION' }}</span>
+                  <button type="button" class="wellness-close-button" (click)="endWellnessSession()">×</button>
+                </div>
+                <h2>{{ wellnessPlan.title }}</h2>
+                <div class="wellness-player-progress"><span [style.width.%]="wellnessProgressPercent"></span></div>
+                <div class="wellness-player-step-count">STEP {{ wellnessCurrentStepIndex + 1 }} OF {{ wellnessPlan.steps.length }} <span>{{ wellnessProgressPercent }}% COMPLETE</span></div>
+
+                <div class="wellness-guided-visual" [class.breathing-visual]="activeWellnessTool === 'meditation'" [class.movement-visual]="activeWellnessTool === 'workout'">
+                  @if (activeWellnessTool === 'meditation') {
+                    <div class="wellness-breathing-orb"><span>INHALE</span></div>
+                    <small>Let your breath find its natural rhythm</small>
+                  } @else {
+                    <div class="wellness-workout-character">🏃‍♀️</div>
+                    <small>Move with control. Your pace is enough.</small>
+                  }
+                </div>
+
+                @if (wellnessCurrentStep) {
+                  <div class="wellness-current-step">
+                    <span>{{ wellnessCurrentStep.kind === 'rest' ? 'RECOVER' : (activeWellnessTool === 'meditation' ? 'GUIDED PRACTICE' : 'YOUR NEXT MOVEMENT') }}</span>
+                    <h3>{{ wellnessCurrentStep.title }}</h3>
+                    <p>{{ wellnessCurrentStep.description }}</p>
+                  </div>
+                }
+
+                <div class="wellness-countdown">{{ wellnessTimeDisplay }}</div>
+                <div class="wellness-player-controls">
+                  @if (wellnessIsRunning) {
+                    <button type="button" class="wellness-primary-button" (click)="pauseWellnessSession()">Ⅱ Pause</button>
+                  } @else {
+                    <button type="button" class="wellness-primary-button" (click)="resumeWellnessSession()">▶ {{ wellnessSecondsRemaining < (wellnessCurrentStep?.durationSeconds || 0) ? 'Resume' : 'Start' }}</button>
+                  }
+                  <button type="button" class="wellness-secondary-button" (click)="nextWellnessStep()" [disabled]="!wellnessPlan || wellnessCurrentStepIndex >= wellnessPlan.steps.length - 1">Next step →</button>
+                </div>
+                <div class="wellness-player-footer">
+                  <button type="button" class="wellness-voice-toggle" [class.enabled]="wellnessNarrationEnabled" (click)="toggleWellnessNarration()">
+                    {{ wellnessNarrationEnabled ? '🔊 Voice guidance on' : '🔈 Enable voice guidance' }}
+                  </button>
+                  <button type="button" class="wellness-text-button" (click)="endWellnessSession()">End session</button>
+                </div>
+              </section>
+            }
+
+            @if (wellnessSessionComplete) {
+              <section id="active-wellness-panel" class="wellness-panel wellness-complete-panel">
+                <div class="wellness-complete-art">🌸</div>
+                <span class="wellness-panel-kicker">YOU SHOWED UP FOR YOURSELF</span>
+                <h2>Beautiful work. Session complete.</h2>
+                <p>You made {{ wellnessDuration }} minutes for your wellbeing. Take a moment to notice how you feel.</p>
+                <div class="wellness-complete-stat"><strong>{{ wellnessDuration }}</strong><span>MINUTES WELL SPENT</span></div>
+                <div class="wellness-setup-actions">
+                  <button type="button" class="wellness-secondary-button" (click)="closeWellnessTool()">Back to Mind &amp; Body</button>
+                  <button type="button" class="wellness-primary-button" (click)="startAnotherWellnessSession()">Start another session <span>→</span></button>
+                </div>
+              </section>
+            }
+
+          }
+
           @else if (workspaceMode === 'music') {
-
-            <div class="workspace-heading-row">
-              <button type="button" class="workspace-back-button" (click)="selectWorkspace('home')"><span nz-icon nzType="arrow-left"></span> Workspaces</button>
-              <span class="workspace-mode-pill music-pill"><span nz-icon nzType="customer-service"></span> MUSIC MODE</span>
-            </div>
-            <div class="workspace-hero-icon music-hero-icon"><span nz-icon nzType="customer-service"></span></div>
-            <span class="workspace-eyebrow music-eyebrow">YOUR MUSIC DISCOVERY ASSISTANT</span>
-            <h1>Let's explore music! 🎵</h1>
-            <p>Find music for your mood, discover new genres, and get playlist ideas.</p>
-            <div class="music-prompt-grid">
-              <button type="button" class="music-prompt-card" (click)="askMusicPrompt('Suggest a English playlist for a calm evening. Give song titles and artists, with a short reason for each suggestion.')"><span nz-icon nzType="cloud"></span><strong>Relax and unwind</strong><small>Find music for a peaceful evening.</small></button>
-              <button type="button" class="music-prompt-card" (click)="askMusicPrompt('Recommend an energetic playlist for a workout. Include a mix of English and international music, with artists.')"><span nz-icon nzType="fire"></span><strong>Workout energy</strong><small>Get upbeat music recommendations.</small></button>
-              <button type="button" class="music-prompt-card" (click)="askMusicPrompt('Recommend instrumental and ambient music for deep focus and studying. Explain the mood of each recommendation.')"><span nz-icon nzType="coffee"></span><strong>Deep focus</strong><small>Discover music to concentrate.</small></button>
-              <button type="button" class="music-prompt-card" (click)="askMusicPrompt('Introduce me to a music genre I may not know. Explain its origins, typical instruments and a few artists to explore.')"><span nz-icon nzType="compass"></span><strong>Discover a genre</strong><small>Explore a new sound or style.</small></button>
-            </div>
-            <p class="music-note">Music mode provides recommendations and discovery through AI chat; it does not stream or play copyrighted tracks.</p>
-
+            <app-music-academy (backToWorkspaces)="selectWorkspace('home')"></app-music-academy>
           }
 
           @else {
@@ -1483,7 +1734,7 @@
 
       <!-- COMPOSER -->
 
-      <div class="composer-wrapper">
+      <div class="composer-wrapper" [hidden]="workspaceMode === 'music'">
 
         <div class="composer">
 
